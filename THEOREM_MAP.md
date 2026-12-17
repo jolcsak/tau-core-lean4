@@ -87,3 +87,40 @@ Every row below corresponds to a compiler-checked Lean 4 declaration audited in 
 | 81 | `TauCore.Pillar5.mixture_cauchy_schwarz_nonneg` | `Pillar5_TerminalReadoutAndQuantum.lean` | `C51` | Inequality `D_1^2 ≤ 4 D_2 D_0` for nonnegative weights |
 | 82 | `TauCore.Pillar5.k4_sic_povm_tetrahedral_geometry` | `Pillar5_TerminalReadoutAndQuantum.lean` | `C38` | `K_4` unit Bloch vectors satisfy `⟨v_i, v_i⟩ = 1` and `⟨v_i, v_j⟩ = -1/3` |
 | 83 | `TauCore.Pillar5.k4_luders_bloch_contraction` | `Pillar5_TerminalReadoutAndQuantum.lean` | `C38` | Exact `1/3` Bloch contraction for unselective `K_4` Lüders channel |
+| 84 | `TauCore.Pillar6.connes_hidx_card` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Finite Hilbert space `HIdx = Bool × (Fin 4 × Fin 4)` has dimension `32` |
+| 85 | `TauCore.Pillar6.connes_DF_hermitian` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Full symbolic `32 × 32` Dirac operator `D_F(y_ν, y_e, y_u, y_d, M_R)` is Hermitian |
+| 86 | `TauCore.Pillar6.connes_KO6_J_sq` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | KO-dim 6 real structure swap satisfies `C_J C_J^* = +I_{32}` (`ε = +1`) |
+| 87 | `TauCore.Pillar6.connes_KO6_JD_comm` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Real structure commutes with `D_F`: `C_J D_F^* = D_F C_J` (`ε' = +1`) |
+| 88 | `TauCore.Pillar6.connes_KO6_Jgamma_anticomm` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Real structure anticommutes with grading: `C_J γ_F^* = -γ_F C_J` (`ε'' = -1`) |
+| 89 | `TauCore.Pillar6.connes_gamma_D_anticomm` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Grading anticommutes with `D_F`: `{γ_F, D_F} = 0` |
+| 90 | `TauCore.Pillar6.connes_PS_comm_gamma` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Entire 40D Pati–Salam algebra `A_PS` commutes with `γ_F` |
+| 91 | `TauCore.Pillar6.connes_order_zero_PS` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Connes order-zero `[π(a), π(b)^o] = 0` holds across all `a, b ∈ A_PS` |
+| 92 | `TauCore.Pillar6.connes_order_one_SM_holds` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Maximal order-one subalgebra `A_SM = ℂ ⊕ ℍ_L ⊕ M_3(ℂ)` satisfies `[[D_F, a], b^o] = 0` for all Yukawas |
+| 93 | `TauCore.Pillar6.connes_order_one_kills_leptoquarks` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Order-one vs. `ℂ_locked` (`y_ν ≠ y_u`) kills all 12 leptoquark entries `m_{0,j} = m_{j,0} = 0` |
+| 94 | `TauCore.Pillar6.connes_majorana_quadratic_elimination` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Self-consistency `[[D_F, X], X^o] = 0` (`M_R ≠ 0`) forces `c_1 = c_2 = c_3 = c_4 = 0` |
+| 95 | `TauCore.Pillar6.connes_yukawa_nonuniqueness_no_go` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Any two distinct Yukawa tuples satisfy all KO-6, order-0, and order-1 axioms (`PROVEN NO-GO`) |
+| 96 | `TauCore.Pillar7.lorentzian_M14_invertible` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Explicit `14 × 14` integer matrix `M_{14}` has exact integer two-sided inverse `M_{14}^{-1}` |
+| 97 | `TauCore.Pillar7.lorentzian_E8_D4_U_isom_D12_U` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Explicit unimodular congruence `M_{14} (G_{E_8} ⊕ G_{D_4} ⊕ U) M_{14}^T = G_{D_{12}^+} ⊕ U` |
+| 98 | `TauCore.Pillar7.gram_even_symmetric_invariants` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Gram matrices `G_{E_8}, G_{D_4}, G_{12B}` are symmetric with diagonal `2` |
+| 99 | `TauCore.Pillar7.gram_E8_det_one` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Integer LU certificate for `det(G_{E_8}) = 1` |
+| 100 | `TauCore.Pillar7.gram_D4_det_four` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Integer LU certificate for `det(G_{D_4}) = 4` |
+| 101 | `TauCore.Pillar7.gram_D12B_det_four` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Integer LU certificate for `det(G_{12B}) = 4` |
+| 102 | `TauCore.Pillar7.lorentzian_M14_det_one` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Permuted integer LU certificate for `det(M_{14}) = +1` (`M_{14} ∈ SL(14, ℤ)`) |
+| 103 | `TauCore.Pillar7.binary_tetrahedral_card` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C77-A` | Explicit Hurwitz unit quaternion list `hurwitz24` has 24 distinct elements |
+| 104 | `TauCore.Pillar7.binary_tetrahedral_closure_and_unit_norm` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C77-A` | Exact unit norm `|q|^2 = 4` (`×2` scale), parity divisibility, closure, identity, conjugate inverses |
+| 105 | `TauCore.Pillar7.binary_tetrahedral_associative` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C77-A` | Associativity of normalized `2T` Hamilton multiplication on all triples |
+| 106 | `TauCore.Pillar7.binary_tetrahedral_center_card_two` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C77-B` | Center of `2T` has order `2` and equals `{±1}` |
+| 107 | `TauCore.Pillar7.binary_tetrahedral_order_histogram` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C77-B` | Exact element-order distribution `(1:1, 2:1, 3:8, 4:6, 6:8)` in `2T = SL(2, 3)` |
+| 108 | `TauCore.Pillar7.d4_roots24_valid` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C21, C97` | 24 distinct `D_4` roots with Euclidean norm^2 `2` |
+| 109 | `TauCore.Pillar7.d4_incident_triangles_96` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C97` | Exactly `96` equilateral triangles incident to the origin on `D_4` |
+| 110 | `TauCore.Pillar7.d4_y_junction_120deg_32` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C97` | Exactly `32` `120°` Y-junction root triples `r_1 + r_2 + r_3 = 0` on `D_4` |
+| 111 | `TauCore.Pillar8.cell16_cochain_nilpotency` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97, C101` | Exact `𝔽_2` cochain/homology identities `d_2 d_1 = 0` and `d_3 d_2 = 0` on `16-cell` |
+| 112 | `TauCore.Pillar8.cell16_h1_trivial` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97, C101` | Vanishing cohomology `H^1(16-cell; 𝔽_2) = 0`: `d_2 u = 0 ↔ ∃ v, d_1 v = u` |
+| 113 | `TauCore.Pillar8.cell16_q4_kernel_eq_im` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97, C101` | Exact dual-lattice identity `ker(d_2^T) = im(d_{Q_4})` via sparse cycle-filling homotopy |
+| 114 | `TauCore.Pillar8.cell16_q4_sum_over_kernel` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97, C101` | Constructive 2-to-1 sum identity `∑_{σ ∈ 𝔽_2^{16}} f(d_{Q_4} σ) = 2 ∑_{w ∈ ker(d_2^T)} f(w)` |
+| 115 | `TauCore.Pillar8.z2_character_orthogonality` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97, C101` | Exact `𝔽_2^k` character orthogonality `∑_x (-1)^{u·x} = 2^k δ_{u,0}` |
+| 116 | `TauCore.Pillar8.macwilliams_z2_high_temp_expansion` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97, C101` | General `𝔽_2^m` MacWilliams high-temperature partition expansion for all `G` and `K : ℝ` |
+| 117 | `TauCore.Pillar8.cell16_q4_exact_partition_duality` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97, C101` | Exact `16-cell` `Z_2` gauge ↔ `Q_4` Ising `tanh K` partition duality for all `K : ℝ` |
+| 118 | `TauCore.Pillar8.cell16_q4_ising_duality` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97, C101` | Exact `Z_2` Boltzmann partition duality `Z_{16-cell}(K) ∝ Z_{Q_4}(K^*)` for `e^{-2K^*} = \tanh K` |
+| 119 | `TauCore.Pillar8.cell16_dirac_string_path_invariance` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97` | Antipodal `Q_4` Dirac paths `pathA, pathB` share boundary, differ by `d_2 δu`, and preserve defect sums |
+| 120 | `TauCore.Pillar8.kramers_wannier_hyperbolic_duality` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97` | Hyperbolic duality `sinh(2K) sinh(2K^*) = 1` and `tanh K^* = exp(-2K)` for all `K > 0` |

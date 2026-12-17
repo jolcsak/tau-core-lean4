@@ -5,3 +5,6 @@ public import TauCore.Pillar2_YangMillsOrbitSpace
 public import TauCore.Pillar3_GravityCuscutonCosmology
 public import TauCore.Pillar4_Spin10AndGaugeUnification
 public import TauCore.Pillar5_TerminalReadoutAndQuantum
+public import TauCore.Pillar6_ConnesSpectralTriple
+public import TauCore.Pillar7_LorentzianLatticeAndBinaryTetrahedral
+public import TauCore.Pillar8_16CellQ4DualityAndHodge

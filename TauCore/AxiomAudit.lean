@@ -6,7 +6,7 @@ public import TauCore
 # Axiom Purity Audit for All Tau Core Formal Theorems
 
 Executing `lake env lean TauCore/AxiomAudit.lean` prints the exact axiom
-dependencies of every public theorem across Pillars 1–5.
+dependencies of every public theorem across Pillars 1–8.
 `scripts/verify_axioms_and_sorry.py` verifies zero `sorry`, zero `admit`,
 zero `native_decide`, zero custom axioms, and strict confinement to Lean 4's
 standard foundational axioms `{propext, Classical.choice, Quot.sound}`.
@@ -104,3 +104,46 @@ standard foundational axioms `{propext, Classical.choice, Quot.sound}`.
 #print axioms TauCore.Pillar5.mixture_cauchy_schwarz_nonneg
 #print axioms TauCore.Pillar5.k4_sic_povm_tetrahedral_geometry
 #print axioms TauCore.Pillar5.k4_luders_bloch_contraction
+
+-- Pillar 6
+#print axioms TauCore.Pillar6.connes_hidx_card
+#print axioms TauCore.Pillar6.connes_DF_hermitian
+#print axioms TauCore.Pillar6.connes_KO6_J_sq
+#print axioms TauCore.Pillar6.connes_KO6_JD_comm
+#print axioms TauCore.Pillar6.connes_KO6_Jgamma_anticomm
+#print axioms TauCore.Pillar6.connes_gamma_D_anticomm
+#print axioms TauCore.Pillar6.connes_PS_comm_gamma
+#print axioms TauCore.Pillar6.connes_order_zero_PS
+#print axioms TauCore.Pillar6.connes_order_one_SM_holds
+#print axioms TauCore.Pillar6.connes_order_one_kills_leptoquarks
+#print axioms TauCore.Pillar6.connes_majorana_quadratic_elimination
+#print axioms TauCore.Pillar6.connes_yukawa_nonuniqueness_no_go
+
+-- Pillar 7
+#print axioms TauCore.Pillar7.lorentzian_M14_invertible
+#print axioms TauCore.Pillar7.lorentzian_E8_D4_U_isom_D12_U
+#print axioms TauCore.Pillar7.gram_even_symmetric_invariants
+#print axioms TauCore.Pillar7.gram_E8_det_one
+#print axioms TauCore.Pillar7.gram_D4_det_four
+#print axioms TauCore.Pillar7.gram_D12B_det_four
+#print axioms TauCore.Pillar7.lorentzian_M14_det_one
+#print axioms TauCore.Pillar7.binary_tetrahedral_card
+#print axioms TauCore.Pillar7.binary_tetrahedral_closure_and_unit_norm
+#print axioms TauCore.Pillar7.binary_tetrahedral_associative
+#print axioms TauCore.Pillar7.binary_tetrahedral_center_card_two
+#print axioms TauCore.Pillar7.binary_tetrahedral_order_histogram
+#print axioms TauCore.Pillar7.d4_roots24_valid
+#print axioms TauCore.Pillar7.d4_incident_triangles_96
+#print axioms TauCore.Pillar7.d4_y_junction_120deg_32
+
+-- Pillar 8
+#print axioms TauCore.Pillar8.cell16_cochain_nilpotency
+#print axioms TauCore.Pillar8.cell16_h1_trivial
+#print axioms TauCore.Pillar8.cell16_q4_kernel_eq_im
+#print axioms TauCore.Pillar8.cell16_q4_sum_over_kernel
+#print axioms TauCore.Pillar8.z2_character_orthogonality
+#print axioms TauCore.Pillar8.macwilliams_z2_high_temp_expansion
+#print axioms TauCore.Pillar8.cell16_q4_exact_partition_duality
+#print axioms TauCore.Pillar8.cell16_q4_ising_duality
+#print axioms TauCore.Pillar8.cell16_dirac_string_path_invariance
+#print axioms TauCore.Pillar8.kramers_wannier_hyperbolic_duality
