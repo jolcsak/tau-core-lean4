@@ -3,8 +3,12 @@ title: "tau-core-lean4: Machine-Checked Lean 4 / Mathlib4 Formalization of Tau C
 message: "If you cite or verify these formal proofs, please cite this repository."
 type: software
 authors:
-  - family-names: "Jolcsak"
-    given-names: "Tamas"
+  - family-names: "Olcsák"
+    given-names: "József"
+    orcid: "https://orcid.org/0009-0003-7311-6522"
+    affiliation: "Independent Researcher, Budapest, Hungary"
+version: 0.1.0
+date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/jolcsak/tau-core-lean4"
 keywords:
