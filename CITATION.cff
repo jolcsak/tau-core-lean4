@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "tau-core-lean4: Machine-Checked Lean 4 / Mathlib4 Formalization of Tau Core Structural Theorems"
+message: "If you cite or verify these formal proofs, please cite this repository."
+type: software
+authors:
+  - family-names: "Jolcsak"
+    given-names: "Tamas"
+license: MIT
+repository-code: "https://github.com/jolcsak/tau-core-lean4"
+keywords:
+  - lean4
+  - mathlib4
+  - formal-verification
+  - lattice-gauge-theory
+  - spin10
+  - cuscuton
+  - quantum-information

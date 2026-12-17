@@ -1,0 +1,27 @@
+name: Lean 4 Formal Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib4 cache & build
+        run: |
+          lake exe cache get
+          lake build
+
+      - name: Run zero-sorry and axiom purity audit
+        run: |
+          python3 -W error -B scripts/verify_axioms_and_sorry.py

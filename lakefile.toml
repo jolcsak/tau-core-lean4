@@ -1,0 +1,15 @@
+name = "tau-core-lean4"
+version = "0.1.0"
+defaultTargets = ["TauCore"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "ec1deb382475afb45e011b2d4ce1bb1be0971186"
+
+[[lean_lib]]
+name = "TauCore"
