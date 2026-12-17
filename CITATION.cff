@@ -7,7 +7,7 @@ authors:
     given-names: "József"
     orcid: "https://orcid.org/0009-0003-7311-6522"
     affiliation: "Independent Researcher, Budapest, Hungary"
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/jolcsak/tau-core-lean4"
