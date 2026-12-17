@@ -53,10 +53,10 @@ def J10Z : Matrix (Fin 10) (Fin 10) ℤ :=
 def J10 : Matrix (Fin 10) (Fin 10) ℚ :=
   J10Z.map (Int.castRingHom ℚ)
 
-lemma J10Z_sq_eq_neg_one : J10Z * J10Z = -1 := by decide
-lemma J10Z_skew : J10Z.transpose = -J10Z := by decide
+private lemma J10Z_sq_eq_neg_one : J10Z * J10Z = -1 := by decide
+private lemma J10Z_skew : J10Z.transpose = -J10Z := by decide
 
-lemma map_int_mul (A B : Matrix (Fin 10) (Fin 10) ℤ) :
+private lemma map_int_mul (A B : Matrix (Fin 10) (Fin 10) ℤ) :
     A.map (Int.castRingHom ℚ) * B.map (Int.castRingHom ℚ) = (A * B).map (Int.castRingHom ℚ) := by
   ext i j
   simp [Matrix.mul_apply]
@@ -178,18 +178,18 @@ def basis12 (k : Fin 12) : Matrix (Fin 10) (Fin 10) ℚ :=
 def offPSBool (i j : Fin 10) : Bool :=
   (i.val < 6 && 6 ≤ j.val) || (6 ≤ i.val && j.val < 6)
 
-lemma basis13Z_skew : ∀ k : Fin 13, (basis13Z k).transpose = -(basis13Z k) := by decide
-lemma basis13Z_psBool : ∀ k : Fin 13, ∀ i j : Fin 10,
+private lemma basis13Z_skew : ∀ k : Fin 13, (basis13Z k).transpose = -(basis13Z k) := by decide
+private lemma basis13Z_psBool : ∀ k : Fin 13, ∀ i j : Fin 10,
     (!(offPSBool i j) || decide (basis13Z k i j = 0)) = true := by decide
-lemma basis13Z_comm : ∀ k : Fin 13, basis13Z k * J10Z = J10Z * basis13Z k := by decide
+private lemma basis13Z_comm : ∀ k : Fin 13, basis13Z k * J10Z = J10Z * basis13Z k := by decide
 
-lemma basis12Z_skew : ∀ k : Fin 12, (basis12Z k).transpose = -(basis12Z k) := by decide
-lemma basis12Z_psBool : ∀ k : Fin 12, ∀ i j : Fin 10,
+private lemma basis12Z_skew : ∀ k : Fin 12, (basis12Z k).transpose = -(basis12Z k) := by decide
+private lemma basis12Z_psBool : ∀ k : Fin 12, ∀ i j : Fin 10,
     (!(offPSBool i j) || decide (basis12Z k i j = 0)) = true := by decide
-lemma basis12Z_comm : ∀ k : Fin 12, basis12Z k * J10Z = J10Z * basis12Z k := by decide
-lemma basis12Z_trace : ∀ k : Fin 12, Matrix.trace (basis12Z k * J10Z) = 0 := by decide
+private lemma basis12Z_comm : ∀ k : Fin 12, basis12Z k * J10Z = J10Z * basis12Z k := by decide
+private lemma basis12Z_trace : ∀ k : Fin 12, Matrix.trace (basis12Z k * J10Z) = 0 := by decide
 
-lemma basis13_mem (k : Fin 13) : basis13 k ∈ gPS_Submodule ⊓ u5_Submodule := by
+private lemma basis13_mem (k : Fin 13) : basis13 k ∈ gPS_Submodule ⊓ u5_Submodule := by
   have h1 : (basis13 k).transpose = -(basis13 k) := by
     ext i j
     have h := congrArg (fun M : Matrix (Fin 10) (Fin 10) ℤ => (M i j : ℚ)) (basis13Z_skew k)
@@ -208,7 +208,7 @@ lemma basis13_mem (k : Fin 13) : basis13 k ∈ gPS_Submodule ⊓ u5_Submodule :=
     rw [basis13, J10, map_int_mul, map_int_mul, h]
   exact ⟨⟨h1, h2⟩, ⟨h1, h3⟩⟩
 
-lemma basis12_mem (k : Fin 12) : basis12 k ∈ gPS_Submodule ⊓ su5_Submodule := by
+private lemma basis12_mem (k : Fin 12) : basis12 k ∈ gPS_Submodule ⊓ su5_Submodule := by
   have h1 : (basis12 k).transpose = -(basis12 k) := by
     ext i j
     have h := congrArg (fun M : Matrix (Fin 10) (Fin 10) ℤ => (M i j : ℚ)) (basis12Z_skew k)
@@ -262,22 +262,22 @@ def extract12 {α : Type*} (A : Matrix (Fin 10) (Fin 10) α) : Fin 12 → α
   | 10 => A 6 8
   | 11 => A 7 8
 
-lemma extract13Z_basis13Z : ∀ k j : Fin 13, extract13 (basis13Z k) j = if k = j then 1 else 0 := by
+private lemma extract13Z_basis13Z : ∀ k j : Fin 13, extract13 (basis13Z k) j = if k = j then 1 else 0 := by
   decide
 
-lemma extract12Z_basis12Z : ∀ k j : Fin 12, extract12 (basis12Z k) j = if k = j then 1 else 0 := by
+private lemma extract12Z_basis12Z : ∀ k j : Fin 12, extract12 (basis12Z k) j = if k = j then 1 else 0 := by
   decide
 
-lemma extract13_basis13 (k j : Fin 13) : extract13 (basis13 k) j = if k = j then 1 else 0 := by
+private lemma extract13_basis13 (k j : Fin 13) : extract13 (basis13 k) j = if k = j then 1 else 0 := by
   have h := congrArg (Int.castRingHom ℚ) (extract13Z_basis13Z k j)
   fin_cases j <;> simp only [extract13, basis13, Matrix.map_apply] at h ⊢ <;> simpa using h
 
-lemma extract12_basis12 (k j : Fin 12) : extract12 (basis12 k) j = if k = j then 1 else 0 := by
+private lemma extract12_basis12 (k j : Fin 12) : extract12 (basis12 k) j = if k = j then 1 else 0 := by
   have h := congrArg (Int.castRingHom ℚ) (extract12Z_basis12Z k j)
   fin_cases j <;> simp only [extract12, basis12, Matrix.map_apply] at h ⊢ <;> simpa using h
 
 /-- Vanishing of the 13 extracted entries forces any `A ∈ g_PS ∩ u(5)` to be `0`. -/
-lemma eq_zero_of_extract13_eq_zero (A : Matrix (Fin 10) (Fin 10) ℚ)
+private lemma eq_zero_of_extract13_eq_zero (A : Matrix (Fin 10) (Fin 10) ℚ)
     (hA : A ∈ gPS_Submodule ⊓ u5_Submodule) (hex : extract13 A = 0) : A = 0 := by
   rcases hA with ⟨⟨hskew, hps⟩, ⟨_, hcomm⟩⟩
   have h10 : A 1 0 = 0 := congrFun hex 0
@@ -616,40 +616,40 @@ def smY (w : Fin 5 → Bool) : ℚ :=
 /-- Electric charge `Q = T_3 + Y`. -/
 def smQ (w : Fin 5 → Bool) : ℚ := smT3 w + smY w
 
-/-- `SU(3)_c` Dynkin index contribution per state (`1/2` for color triplets/antitriplets, `0` for singlets). -/
+/-- `SU(3)_c` Dynkin index weight per color state (`1/6` per state in a `3` or `3̄`, summing to `T(3) = 1/2` per triplet). -/
 def su3Dynkin (w : Fin 5 → Bool) : ℚ :=
   let nc := bitZ (w 0) + bitZ (w 1) + bitZ (w 2)
-  if nc = 1 ∨ nc = 2 then 1 / 2 else 0
+  if nc = 1 ∨ nc = 2 then 1 / 6 else 0
 
-lemma bitQ_eq_bitZ (b : Bool) : bitQ b = (bitZ b : ℚ) := by
+private lemma bitQ_eq_bitZ (b : Bool) : bitQ b = (bitZ b : ℚ) := by
   cases b <;> rfl
 
-lemma smT3_eq (w : Fin 5 → Bool) : smT3 w = (smT3_num w : ℚ) / 2 := by
+private lemma smT3_eq (w : Fin 5 → Bool) : smT3 w = (smT3_num w : ℚ) / 2 := by
   simp only [smT3, smT3_num, bitQ_eq_bitZ]
   push_cast
   ring
 
-lemma smY_eq (w : Fin 5 → Bool) : smY w = (smY_num w : ℚ) / 6 := by
+private lemma smY_eq (w : Fin 5 → Bool) : smY w = (smY_num w : ℚ) / 6 := by
   simp only [smY, smY_num, bitQ_eq_bitZ]
   push_cast
   ring
 
-lemma smQ_eq (w : Fin 5 → Bool) : smQ w = (smQ_num w : ℚ) / 6 := by
+private lemma smQ_eq (w : Fin 5 → Bool) : smQ w = (smQ_num w : ℚ) / 6 := by
   unfold smQ smQ_num
   rw [smT3_eq, smY_eq]
   push_cast
   ring
 
-lemma su3Dynkin_eq (w : Fin 5 → Bool) : su3Dynkin w = (su3Dynkin_num w : ℚ) / 2 := by
+private lemma su3Dynkin_eq (w : Fin 5 → Bool) : su3Dynkin w = (su3Dynkin_num w : ℚ) / 6 := by
   dsimp only [su3Dynkin, su3Dynkin_num]
   split_ifs <;> norm_num
 
-lemma spin10_sum_Y_num : (spin10_16_states.map smY_num).sum = 0 := by decide
-lemma spin10_sum_Y3_num : (spin10_16_states.map fun w => (smY_num w) ^ 3).sum = 0 := by decide
-lemma spin10_sum_T3sqY_num : (spin10_16_states.map fun w => (smT3_num w) ^ 2 * smY_num w).sum = 0 := by decide
-lemma spin10_sum_su3Y_num : (spin10_16_states.map fun w => su3Dynkin_num w * smY_num w).sum = 0 := by decide
-lemma spin10_sum_T3sq_num : (spin10_16_states.map fun w => (smT3_num w) ^ 2).sum = 8 := by decide
-lemma spin10_sum_Qsq_num : (spin10_16_states.map fun w => (smQ_num w) ^ 2).sum = 192 := by decide
+private lemma spin10_sum_Y_num : (spin10_16_states.map smY_num).sum = 0 := by decide
+private lemma spin10_sum_Y3_num : (spin10_16_states.map fun w => (smY_num w) ^ 3).sum = 0 := by decide
+private lemma spin10_sum_T3sqY_num : (spin10_16_states.map fun w => (smT3_num w) ^ 2 * smY_num w).sum = 0 := by decide
+private lemma spin10_sum_su3Y_num : (spin10_16_states.map fun w => su3Dynkin_num w * smY_num w).sum = 0 := by decide
+private lemma spin10_sum_T3sq_num : (spin10_16_states.map fun w => (smT3_num w) ^ 2).sum = 8 := by decide
+private lemma spin10_sum_Qsq_num : (spin10_16_states.map fun w => (smQ_num w) ^ 2).sum = 192 := by decide
 
 theorem spin10_16_count : spin10_16_states.length = 16 := by decide
 
@@ -701,11 +701,11 @@ theorem spin10_su2_sq_u1_anomaly_zero :
 theorem spin10_su3_sq_u1_anomaly_zero :
     (spin10_16_states.map fun w => su3Dynkin w * smY w).sum = 0 := by
   have h1 : (spin10_16_states.map fun w => su3Dynkin w * smY w) =
-      (spin10_16_states.map fun w => ((su3Dynkin_num w * smY_num w : ℤ) : ℚ) / 12) :=
+      (spin10_16_states.map fun w => ((su3Dynkin_num w * smY_num w : ℤ) : ℚ) / 36) :=
     List.map_congr_left fun w _ => by rw [su3Dynkin_eq, smY_eq]; push_cast; ring
   rw [h1]
   have hdiv : ∀ (L : List (Fin 5 → Bool)) (f : (Fin 5 → Bool) → ℚ),
-      (L.map fun w => f w / 12).sum = (L.map f).sum / 12 := fun L f => by
+      (L.map fun w => f w / 36).sum = (L.map f).sum / 36 := fun L f => by
     induction L with
     | nil => simp
     | cons a t ih => simp [ih, add_div]
@@ -742,14 +742,16 @@ theorem z4r_selection_rules :
     (4 * q16 ≠ 2) := by           -- `d = 5` `QQQL / uudc` forbidden
   decide
 
-theorem z4r_anomaly_universality :
-    let qH : ℚ := 0
-    let A_SU3 : ℚ := 3 * 1 + 0
-    let A_SU2 : ℚ := 2 * 1 + 2 * (1 / 2 : ℚ) * (qH - 1)
-    let A_U1_GUT : ℚ :=
-      (3 / 5 : ℚ) * (2 * (1 / 4) + 2 * (1 / 4) + 3 * (1 / 9) + 3 * (1 / 9)) * (qH - 1)
-    A_SU3 = 3 ∧ A_SU2 = 1 ∧ A_U1_GUT = -1 ∧
-    ((3 : ℤ) % 2 = 1 ∧ (1 : ℤ) % 2 = 1 ∧ (-1 : ℤ) % 2 = 1) := by
+/-- For any even Higgs R-charge `q_H ≡ 0 (mod 2)` (`q_{16} = 1`), all three SM
+`Z_4^R` mixed gauge anomalies `(A_SU3, A_SU2, A_U1_GUT)` are odd (`≡ 1 mod 2`). -/
+theorem z4r_anomaly_universality (qH : ℤ) (hqH : qH % 2 = 0) :
+    let A_SU3 : ℤ := 3
+    let A_SU2 : ℤ := 2 + (qH - 1)
+    let A_U1_GUT_coeff : ℚ := (3 / 5 : ℚ) * (2 * (1 / 4) + 2 * (1 / 4) + 3 * (1 / 9) + 3 * (1 / 9))
+    let A_U1_GUT : ℤ := qH - 1
+    A_SU3 % 2 = 1 ∧ A_SU2 % 2 = 1 ∧ A_U1_GUT % 2 = 1 ∧
+    A_U1_GUT_coeff * ((qH : ℚ) - 1) = (A_U1_GUT : ℚ) := by
+  refine ⟨by norm_num, by omega, by omega, ?_⟩
   norm_num
 
 /-- At Kac–Moody level `k_{D_4} = 1`, `A_{D_4} = 6 - N_v ≡ 1 (mod 2)` requires odd `N_v`,
@@ -769,6 +771,7 @@ structure QSqrt3 where
 def QSqrt3.add (x y : QSqrt3) : QSqrt3 := ⟨x.a + y.a, x.b + y.b⟩
 def QSqrt3.sub (x y : QSqrt3) : QSqrt3 := ⟨x.a - y.a, x.b - y.b⟩
 def QSqrt3.mul (x y : QSqrt3) : QSqrt3 := ⟨x.a * y.a + 3 * x.b * y.b, x.a * y.b + x.b * y.a⟩
+/-- Multiplicative inverse in `ℚ(√3)` for nonzero `x` (`a^2 - 3 b^2 ≠ 0` since `3` is non-square in `ℚ`). -/
 def QSqrt3.inv (x : QSqrt3) : QSqrt3 :=
   let n := x.a * x.a - 3 * x.b * x.b
   ⟨x.a / n, -x.b / n⟩
@@ -783,9 +786,16 @@ theorem qsqrt3_omega_ratio_and_seesaw_bridge :
     etaSeesaw = ⟨91 / 256, -3 / 16⟩ := by
   constructor <;> ext <;> dsimp [QSqrt3.mul, QSqrt3.sub, QSqrt3.inv] <;> norm_num
 
+/-- Independent skew-symmetric entry count `dim so(10) = 45` (`i < j` in `10×10`). -/
+def so10PairCount : ℕ :=
+  ((List.finRange 10).flatMap fun i => (List.finRange 10).filter fun j => i < j).length
+
 theorem c37_2_bare_susy_dof_mismatch :
-    (45 * 2 : ℕ) ≠ 3 * 16 * 2 := by
-  norm_num
+    so10PairCount = 45 ∧
+    spin10_16_states.length = 16 ∧
+    2 * so10PairCount ≠ 2 * (3 * spin10_16_states.length) := by
+  refine ⟨by decide, by decide, ?_⟩
+  decide
 
 end
 

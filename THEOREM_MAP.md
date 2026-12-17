@@ -15,7 +15,7 @@ Every row below corresponds to a compiler-checked Lean 4 declaration audited in 
 | 9 | `TauCore.Pillar1.stage0_Hb_pos_def` | `Pillar1_Stage0_CarrierAndD4.lean` | `Stage(0)` | `H_b(u)` eigenvalues strictly positive for all `u > 0` |
 | 10 | `TauCore.Pillar1.stage0_seed_symmetry_breaking_base` | `Pillar1_Stage0_CarrierAndD4.lean` | `Stage(-1)` | Undifferentiated `u = 0` spectrum `(1, 1, 1, 1)` |
 | 11 | `TauCore.Pillar1.stage0_seed_symmetry_breaking` | `Pillar1_Stage0_CarrierAndD4.lean` | `Stage(0)` | `S_4 → S_3` split `(1+u) < (1+4u) = (1+4u) < (1+5u)` for `u > 0` |
-| 12 | `TauCore.Pillar1.stage0_Hb_quarter_exact` | `Pillar1_Stage0_CarrierAndD4.lean` | `C76-A` | At `u = 1/4`: `(5/4, 9/4, 2, 2)` and `13 ∤ 192, 13 ∤ 64` |
+| 12 | `TauCore.Pillar1.stage0_Hb_quarter_exact` | `Pillar1_Stage0_CarrierAndD4.lean` | `C76-A` | At `u = 1/4`: `(5/4, 9/4, 2, 2)` and `∀ a b, 13 ∤ 2^a · 3^b` |
 | 13 | `TauCore.Pillar1.d4Roots_length` | `Pillar1_Stage0_CarrierAndD4.lean` | `C21, C93` | Explicit `D_4` root list has 24 vectors |
 | 14 | `TauCore.Pillar1.d4Roots_nodup` | `Pillar1_Stage0_CarrierAndD4.lean` | `C21, C93` | All 24 `D_4` roots are distinct |
 | 15 | `TauCore.Pillar1.d4Roots_norm_sq` | `Pillar1_Stage0_CarrierAndD4.lean` | `C21, C93` | Every `D_4` root has Euclidean norm squared `2` |
@@ -29,7 +29,7 @@ Every row below corresponds to a compiler-checked Lean 4 declaration audited in 
 | 23 | `TauCore.Pillar2.root_averaging_coeff` | `Pillar2_YangMillsOrbitSpace.lean` | `C72` | `(1 - 2/N)(1/d) + (2/N)(1/(2d)) = (1/d)(1 - 1/N)` |
 | 24 | `TauCore.Pillar2.orbit_space_gamma2_bound_range` | `Pillar2_YangMillsOrbitSpace.lean` | `C72` | `2 + 1/(2d) ≤ bound(d, N) < 2 + 1/d` for `N ≥ 2` |
 | 25 | `TauCore.Pillar2.orbit_space_gamma2_bound_strictMono` | `Pillar2_YangMillsOrbitSpace.lean` | `C72` | Strict monotonicity of `2 + (1/d)(1 - 1/N)` in `N` |
-| 26 | `TauCore.Pillar2.orbit_space_gamma2_exact_benchmarks` | `Pillar2_YangMillsOrbitSpace.lean` | `C72` | Exact benchmarks `9/4` (`d=4, L→∞`) and `19/8` (`d=2, L=2`) |
+| 26 | `TauCore.Pillar2.orbit_space_gamma2_exact_benchmarks` | `Pillar2_YangMillsOrbitSpace.lean` | `C72` | Exact `ε-N` limit `orbitSpaceGamma2Bound 4 N → 9/4` (`N → ∞`) & `d=2, L=2` value `19/8` |
 | 27 | `TauCore.Pillar2.w_star_in_unit_quarter` | `Pillar2_YangMillsOrbitSpace.lean` | `C72` | `0 < w_* = (8√2 - 11)/2 < 1/4` |
 | 28 | `TauCore.Pillar2.C_nyq_at_w_star` | `Pillar2_YangMillsOrbitSpace.lean` | `C72` | `C_Nyq(w_*) = 4` |
 | 29 | `TauCore.Pillar2.C_nyq_at_quarter` | `Pillar2_YangMillsOrbitSpace.lean` | `C72` | `C_Nyq(1/4) = 25/2` (`12.5` Nyquist spike) |
@@ -50,11 +50,11 @@ Every row below corresponds to a compiler-checked Lean 4 declaration audited in 
 | 44 | `TauCore.Pillar3.pre_en10_misprint_off_by_one` | `Pillar3_GravityCuscutonCosmology.lean` | `EN10` | Pre-erratum misprint off by `+1` |
 | 45 | `TauCore.Pillar3.d2_inflection_coincidence` | `Pillar3_GravityCuscutonCosmology.lean` | `C09` | Flat `ΛCDM` inflection equivalence `q = 0 ↔ u = 2L` |
 | 46 | `TauCore.Pillar3.cuscuton_square_completion` | `Pillar3_GravityCuscutonCosmology.lean` | `C43, C46` | Exact square completion `-3(∂Φ - ∂ψ)^2 + ((K_ψ + 6)/2)(∂ψ)^2` |
-| 47 | `TauCore.Pillar3.cuscuton_spin0_cancellation_iff` | `Pillar3_GravityCuscutonCosmology.lean` | `C43, C46` | Gravitational spin-0 cancellation `↔ K_ψ = -6` |
+| 47 | `TauCore.Pillar3.cuscuton_spin0_cancellation_iff` | `Pillar3_GravityCuscutonCosmology.lean` | `C43, C46` | Diagonal cancellation AND `2×2` kinetic matrix `det = 0 ↔ K_ψ = -6` |
 | 48 | `TauCore.Pillar3.cuscuton_detuned_hadamard_instability` | `Pillar3_GravityCuscutonCosmology.lean` | `C46` | Any `δ = K_ψ + 6 ≠ 0` induces Hadamard sign flip across `μ_b = 1` |
 | 49 | `TauCore.Pillar3.ppn_gr_limit` | `Pillar3_GravityCuscutonCosmology.lean` | `C45` | `α_1^PPN(1) = α_2^PPN(1) = 0` |
 | 50 | `TauCore.Pillar3.ppn_ratio` | `Pillar3_GravityCuscutonCosmology.lean` | `C45` | `α_1^PPN = 8 α_2^PPN` for `μ_b ≠ 0` |
-| 51 | `TauCore.Pillar3.ppn_gamma_one_iff` | `Pillar3_GravityCuscutonCosmology.lean` | `C45` | `γ_PPN = 1 ↔ 2 a_u = K_u` |
+| 51 | `TauCore.Pillar3.ppn_gamma_one_iff` | `Pillar3_GravityCuscutonCosmology.lean` | `C45` | Linearized slip-freedom `(∀ Φ Ψ, 2 a_u Φ = K_u Ψ → Φ = Ψ) ↔ 2 a_u = K_u` |
 | 52 | `TauCore.Pillar3.lqc_bounce_max` | `Pillar3_GravityCuscutonCosmology.lean` | `C131-3` | `H^2 ≤ H_crit^2 / 4` (`H_max = H_crit / 2` iff `ρ = ρ_c / 2`) |
 | 53 | `TauCore.Pillar3.nariai_extremal_iff` | `Pillar3_GravityCuscutonCosmology.lean` | `C133` | Exact SdS Nariai horizon `r = ℓ/√3, M = ℓ/(3√3)` |
 | 54 | `TauCore.Pillar3.nariai_area_ratio` | `Pillar3_GravityCuscutonCosmology.lean` | `C133` | Exact horizon area ratio `A_N / A_dS = 1/3` |
@@ -71,12 +71,12 @@ Every row below corresponds to a compiler-checked Lean 4 declaration audited in 
 | 65 | `TauCore.Pillar4.spin10_su3_sq_u1_anomaly_zero` | `Pillar4_Spin10AndGaugeUnification.lean` | `C73, C74` | `∑ T_SU3 Y = 0` |
 | 66 | `TauCore.Pillar4.spin10_gut_weinberg_angle` | `Pillar4_Spin10AndGaugeUnification.lean` | `C73, C74` | `sin^2 θ_W = ∑ T_3^2 / ∑ Q^2 = 3/8` |
 | 67 | `TauCore.Pillar4.z4r_selection_rules` | `Pillar4_Spin10AndGaugeUnification.lean` | `C79` | `Z_4^R` allows Yukawa & Weinberg, forbids bare `μ`, `d=4` RPV, `d=5` |
-| 68 | `TauCore.Pillar4.z4r_anomaly_universality` | `Pillar4_Spin10AndGaugeUnification.lean` | `C79` | `(A_SU3, A_SU2, A_U1) = (3, 1, -1)` all odd (`≡ 1 mod 2`) |
+| 68 | `TauCore.Pillar4.z4r_anomaly_universality` | `Pillar4_Spin10AndGaugeUnification.lean` | `C79` | For any even `q_H`, `(A_SU3, A_SU2, A_U1_GUT)` are all odd (`≡ 1 mod 2`) |
 | 69 | `TauCore.Pillar4.z4r_hidden_d4_gs_selects_odd_Nv` | `Pillar4_Spin10AndGaugeUnification.lean` | `C79` | `(6 - N_v) mod 2 = 1 ↔ N_v mod 2 = 1` (excludes `N_v = 0`) |
 | 70 | `TauCore.Pillar4.qsqrt3_omega_ratio_and_seesaw_bridge` | `Pillar4_Spin10AndGaugeUnification.lean` | `C10, TD-I` | Exact `ℚ(√3)` arithmetic for `(-20 + 213√3)/65` and `(91 - 48√3)/256` |
-| 71 | `TauCore.Pillar4.c37_2_bare_susy_dof_mismatch` | `Pillar4_Spin10AndGaugeUnification.lean` | `C37-2` | Bare `Spin(10)` fermion/boson dof mismatch (`90 ≠ 96`) |
+| 71 | `TauCore.Pillar4.c37_2_bare_susy_dof_mismatch` | `Pillar4_Spin10AndGaugeUnification.lean` | `C37-2` | `dim so(10) = 45` (`so10PairCount`) vs. `3 × |16_+| = 48` gives `90 ≠ 96` |
 | 72 | `TauCore.Pillar5.osterwalder_schrader_pos_and_le_one` | `Pillar5_TerminalReadoutAndQuantum.lean` | `Stage(1)` | `0 < 4x/(x+1)^2 ≤ 1` for all `x > 0` |
-| 73 | `TauCore.Pillar5.osterwalder_schrader_eq_one_iff` | `Pillar5_TerminalReadoutAndQuantum.lean` | `Stage(1)` | `4x/(x+1)^2 = 1 ↔ x = 1` |
+| 73 | `TauCore.Pillar5.osterwalder_schrader_eq_one_iff` | `Pillar5_TerminalReadoutAndQuantum.lean` | `Stage(1)` | Unconditional `4x/(x+1)^2 = 1 ↔ x = 1` for all `x : ℝ` |
 | 74 | `TauCore.Pillar5.bmv_256_det_rhoTB_factorization` | `Pillar5_TerminalReadoutAndQuantum.lean` | `C51, C132` | Exact 4×4 `256 det(ρ^{T_B})` factorization over `ℂ` |
 | 75 | `TauCore.Pillar5.bmv_ppt_threshold_iff` | `Pillar5_TerminalReadoutAndQuantum.lean` | `C51, C132` | Exact PPT negativity threshold `V > √(1 + s^2) - s` |
 | 76 | `TauCore.Pillar5.bmv_special_thresholds` | `Pillar5_TerminalReadoutAndQuantum.lean` | `C51, C132` | Special phases `Δφ = π → √2 - 1`, `Δφ = π/2 → (√6 - √2)/2` |

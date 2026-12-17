@@ -5,7 +5,7 @@ Machine-checked **Lean 4 / Mathlib4** formalization of the core algebraic, geome
 - **Toolchain:** `leanprover/lean4:v4.37.0` (`Mathlib4` rev `ec1deb382475afb45e011b2d4ce1bb1be0971186`)
 - **Audited Theorems:** `83` (`0` `sorry`, `0` `admit`, `0` `native_decide`, `0` custom axioms)
 - **Axiom Purity:** Every theorem uses only Lean 4's standard foundational axioms `{propext, Classical.choice, Quot.sound}`
-- **Latest Audit Digest:** `audit_report.json` `report_sha256_16 = 416a515735338cd7`
+- **Latest Audit Digest:** `audit_report.json` `report_sha256_16 = e50c16a49e22214d`
 
 ---
 
@@ -14,10 +14,10 @@ Machine-checked **Lean 4 / Mathlib4** formalization of the core algebraic, geome
 > **IMPORTANT:** A Lean 4 formalization certifies the **mathematical implication** `P → Q` (or structural impossibility `¬ P`) inside standard dependent type theory. It does **NOT** establish physical selection by Nature.
 
 - **What is machine-checked here (`PROVEN` / `PROVEN NO-GO`):**
-  1. Finite graph/lattice identities (`K_4` Euler–Pareto minimality, `K_4` Chung normalized Laplacian, `24`-root `D_4` 4th-order isotropy and hyperplane non-crossing vs. `Z^4` anisotropy).
-  2. Global `SO(3)` covariant edge-operator duality `‖D_R φ‖² + ‖C_R φ‖² = 2 ∑_x deg(x)‖φ_x‖²`, root-averaged Bochner–`Γ_2` formula `2 + (1/d)(1 - L^{-d})`, minimax Schur weight `w_* = (8√2 - 11)/2`, octahedral Wilson staple flatness, and 4-clique FP polynomial identities.
-  3. Signature reflection (`β ∈ {0, 2}`), `COV-DIR` ghost-free window `K_B ∈ (0, 2)`, Paper 10 no-phantom-crossing, Extended-Cuscuton exact `K_ψ = -6` cancellation and Hadamard detuning sign-flip, `C45` PPN identities, polymer LQC bounce maximum `H^2 ≤ H_crit^2 / 4`, and Schwarzschild–de Sitter Nariai horizon `r = ℓ/√3, M = ℓ/(3√3)`.
-  4. Explicit `10 × 10` `so(10)` intersection dimensions `dim(g_PS ∩ u(5)) = 13` and `dim(g_PS ∩ su(5)) = 12`, Dimopoulos–Wilczek missing-partner kernel dimension `4`, 16-state `16_+` exact anomaly cancellation and `sin^2 θ_W = 3/8`, `Z_4^R` proton-decay selection rules & odd hidden `D_4` `N_v` parity, and `ℚ(√3)` bridge arithmetic.
+  1. Finite graph/lattice identities (`K_4` Euler–Pareto minimality, `K_4` Chung normalized Laplacian, Stage `(0)` `H_b(u)` symmetry breaking & `13 ∤ 2^a 3^b`, `24`-root `D_4` 4th-order isotropy and hyperplane non-crossing vs. `Z^4` anisotropy).
+  2. Global `SO(3)` covariant edge-operator duality `‖D_R φ‖² + ‖C_R φ‖² = 2 ∑_x deg(x)‖φ_x‖²`, root-averaged Bochner–`Γ_2` formula `2 + (1/d)(1 - L^{-d})` & `N → ∞` limit `9/4`, minimax Schur weight `w_* = (8√2 - 11)/2`, octahedral Wilson staple flatness, and 4-clique FP polynomial identities.
+  3. Signature reflection (`β ∈ {0, 2}`), `COV-DIR` ghost-free window `K_B ∈ (0, 2)`, Paper 10 no-phantom-crossing, Extended-Cuscuton exact `K_ψ = -6` cancellation (`2×2` determinant degeneracy) and Hadamard detuning sign-flip, `C45` linearized slip-freedom & PPN identities, polymer LQC bounce maximum `H^2 ≤ H_crit^2 / 4`, and Schwarzschild–de Sitter Nariai horizon `r = ℓ/√3, M = ℓ/(3√3)`.
+  4. Explicit `10 × 10` `so(10)` intersection dimensions `dim(g_PS ∩ u(5)) = 13` and `dim(g_PS ∩ su(5)) = 12`, Dimopoulos–Wilczek missing-partner kernel dimension `4`, 16-state `16_+` exact anomaly cancellation and `sin^2 θ_W = 3/8`, universal `Z_4^R` mod-2 parity & proton-decay selection rules, and `ℚ(√3)` bridge arithmetic.
   5. Exact `4 × 4` BMV partial-transpose `256 det(ρ^{T_B})` factorization over `ℂ`, exact PPT threshold `V > √(1 + s^2) - s`, strict suboptimality of `W_2`, non-isometric `64 → 8` kernel lower bound (`dim ker ≥ 56`), mixture Cauchy–Schwarz inequality, and `1/3` tetrahedral `K_4` Lüders Bloch contraction.
 
 - **What lies outside Lean 4 scope (`CONDITIONAL` / `OPEN` / Empirical):**

@@ -11,16 +11,16 @@
     "Quot.sound",
     "propext"
   ],
-  "report_sha256_16": "416a515735338cd7",
+  "report_sha256_16": "e50c16a49e22214d",
   "schema_version": "tau-core-lean4.audit.v1",
   "source_file_sha256_16": {
     "TauCore.lean": "7c444fdc2aa5cf38",
     "TauCore/AxiomAudit.lean": "641a464d9c4998de",
-    "TauCore/Pillar1_Stage0_CarrierAndD4.lean": "04d1bc03edadfe65",
-    "TauCore/Pillar2_YangMillsOrbitSpace.lean": "0f1834af3370ef9f",
-    "TauCore/Pillar3_GravityCuscutonCosmology.lean": "94da0f685cb6a147",
-    "TauCore/Pillar4_Spin10AndGaugeUnification.lean": "2c175e8c34a5b8f2",
-    "TauCore/Pillar5_TerminalReadoutAndQuantum.lean": "607703843b882271"
+    "TauCore/Pillar1_Stage0_CarrierAndD4.lean": "7cde902810f9012d",
+    "TauCore/Pillar2_YangMillsOrbitSpace.lean": "09a0207ba819acb9",
+    "TauCore/Pillar3_GravityCuscutonCosmology.lean": "46f007111e43b548",
+    "TauCore/Pillar4_Spin10AndGaugeUnification.lean": "9a9214b99712459d",
+    "TauCore/Pillar5_TerminalReadoutAndQuantum.lean": "01ef0e786083dcc6"
   },
   "theorems": {
     "TauCore.Pillar1.d4Roots_coord_abs_le_one": [

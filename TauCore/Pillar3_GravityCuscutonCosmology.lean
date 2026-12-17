@@ -168,17 +168,26 @@ theorem cuscuton_square_completion (K_psi dPhi dPsi : ℝ) :
   unfold cuscutonSpin0Kinetic
   ring
 
+/-- `2×2` `(Φ, Ψ)` gravitational spin-0 kinetic matrix `![![-3, 3], ![3, K_ψ / 2]]`. -/
+noncomputable def cuscutonKineticMat (K_psi : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![-3, 3; 3, K_psi / 2]
+
 theorem cuscuton_spin0_cancellation_iff (K_psi : ℝ) :
-    (∀ dPsi : ℝ, cuscutonSpin0Kinetic K_psi dPsi dPsi = 0) ↔ K_psi = -6 := by
-  constructor
-  · intro h
-    have h1 := h 1
-    unfold cuscutonSpin0Kinetic at h1
-    linarith
-  · intro hK dPsi
-    subst hK
-    unfold cuscutonSpin0Kinetic
-    ring
+    ((∀ dPsi : ℝ, cuscutonSpin0Kinetic K_psi dPsi dPsi = 0) ↔ K_psi = -6) ∧
+    (Matrix.det (cuscutonKineticMat K_psi) = 0 ↔ K_psi = -6) := by
+  refine ⟨?_, ?_⟩
+  · constructor
+    · intro h
+      have h1 := h 1
+      unfold cuscutonSpin0Kinetic at h1
+      linarith
+    · intro hK dPsi
+      subst hK
+      unfold cuscutonSpin0Kinetic
+      ring
+  · unfold cuscutonKineticMat
+    rw [Matrix.det_fin_two_of]
+    constructor <;> intro h <;> linarith
 
 /-- Detuned effective sound speed squared `c_s^2 = 2 / (δ (μ_b - 1))` (`C46`). -/
 noncomputable def detunedCuscutonCSq (δ μ_b : ℝ) : ℝ :=
@@ -215,9 +224,16 @@ theorem ppn_ratio (μ_b : ℝ) (hμ : μ_b ≠ 0) :
   field_simp
   ring
 
-theorem ppn_gamma_one_iff (a_u K_u : ℝ) (hK : K_u ≠ 0) :
-    (2 * a_u / K_u = 1) ↔ (2 * a_u = K_u) := by
-  rw [div_eq_one_iff_eq hK]
+/-- Linearized gravitational slip-freedom `(Φ = Ψ)` from `2 a_u Φ = K_u Ψ` holds iff `2 a_u = K_u`. -/
+theorem ppn_gamma_one_iff (a_u K_u : ℝ) (ha : a_u ≠ 0) :
+    (∀ Φ Ψ : ℝ, 2 * a_u * Φ = K_u * Ψ → Φ = Ψ) ↔ 2 * a_u = K_u := by
+  constructor
+  · intro h
+    exact (h K_u (2 * a_u) (by ring)).symm
+  · intro heq Φ Ψ hrel
+    rw [← heq] at hrel
+    have h2a : 2 * a_u ≠ 0 := mul_ne_zero two_ne_zero ha
+    exact mul_left_cancel₀ h2a hrel
 
 /-! ## 6. Polymer LQC Bounce Maximum (`C131-3`) & SdS Nariai Limit (`C133`) -/
 

@@ -50,7 +50,7 @@ def covariantSum {V E : Type*} (R : E → Matrix (Fin 3) (Fin 3) ℝ)
     (src tgt : E → V) (φ : V → (Fin 3 → ℝ)) (e : E) : Fin 3 → ℝ :=
   φ (src e) + Matrix.mulVec (R e) (φ (tgt e))
 
-lemma orthogonal_mulVec_normSq (M : Matrix (Fin 3) (Fin 3) ℝ)
+private lemma orthogonal_mulVec_normSq (M : Matrix (Fin 3) (Fin 3) ℝ)
     (hM : M.transpose * M = 1) (y : Fin 3 → ℝ) :
     dotProduct (Matrix.mulVec M y) (Matrix.mulVec M y) = dotProduct y y := by
   have h1 : dotProduct y (Matrix.mulVec (M.transpose * M) y) =
@@ -58,7 +58,7 @@ lemma orthogonal_mulVec_normSq (M : Matrix (Fin 3) (Fin 3) ℝ)
     rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
   rw [← h1, hM, Matrix.one_mulVec]
 
-lemma polarization_three (a b : Fin 3 → ℝ) :
+private lemma polarization_three (a b : Fin 3 → ℝ) :
     dotProduct (a - b) (a - b) + dotProduct (a + b) (a + b) =
       2 * dotProduct a a + 2 * dotProduct b b := by
   simp only [dotProduct, Pi.sub_apply, Pi.add_apply, Fin.sum_univ_three]
@@ -178,9 +178,28 @@ theorem orbit_space_gamma2_bound_strictMono (d N₁ N₂ : ℝ)
   nlinarith
 
 theorem orbit_space_gamma2_exact_benchmarks :
-    2 + (1 / 4 : ℝ) = 9 / 4 ∧ orbitSpaceGamma2Bound 2 4 = 19 / 8 := by
-  unfold orbitSpaceGamma2Bound
-  constructor <;> norm_num
+    (∀ ε : ℝ, 0 < ε → ∃ N₀ : ℝ, 0 < N₀ ∧ ∀ N : ℝ, N₀ ≤ N →
+      |orbitSpaceGamma2Bound 4 N - 9 / 4| < ε) ∧
+    orbitSpaceGamma2Bound 2 4 = 19 / 8 := by
+  constructor
+  · intro ε hε
+    refine ⟨1 / (2 * ε), by positivity, fun N hN => ?_⟩
+    have hNpos : 0 < N := lt_of_lt_of_le (by positivity) hN
+    unfold orbitSpaceGamma2Bound
+    have hdiff : 2 + (1 / 4 : ℝ) * (1 - 1 / N) - 9 / 4 = -(1 / (4 * N)) := by
+      field_simp
+      ring
+    rw [hdiff, abs_neg, abs_of_pos (by positivity)]
+    have h1 : 2 ≤ 4 * ε * N := by
+      have hm := mul_le_mul_of_nonneg_left hN (by positivity : 0 ≤ 4 * ε)
+      have hmul : 4 * ε * (1 / (2 * ε)) = 2 := by
+        field_simp
+        ring
+      linarith
+    rw [div_lt_iff₀ (by positivity : 0 < 4 * N)]
+    linarith
+  · unfold orbitSpaceGamma2Bound
+    norm_num
 
 /-! ## 3. Minimax Schur Blocking-Kernel Weight `w_* = (8√2 - 11)/2` -/
 
@@ -192,7 +211,7 @@ noncomputable def C_nyq (w : ℝ) : ℝ :=
 noncomputable def w_star : ℝ :=
   (8 * Real.sqrt 2 - 11) / 2
 
-lemma sqrt2_tight_bounds :
+private lemma sqrt2_tight_bounds :
     (141 / 100 : ℝ) < Real.sqrt 2 ∧ Real.sqrt 2 < 142 / 100 := by
   constructor
   · rw [Real.lt_sqrt (by norm_num)]

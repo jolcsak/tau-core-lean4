@@ -145,9 +145,17 @@ theorem stage0_Hb_quarter_exact :
     stage0HbDiag (1 / 4 : ℝ) 1 = 9 / 4 ∧
     stage0HbDiag (1 / 4 : ℝ) 2 = 2 ∧
     stage0HbDiag (1 / 4 : ℝ) 3 = 2 ∧
-    ¬ (13 ∣ (192 : ℤ)) ∧ ¬ (13 ∣ (64 : ℤ)) := by
+    (∀ a b : ℕ, ¬ ((13 : ℤ) ∣ ((2 ^ a * 3 ^ b : ℕ) : ℤ))) := by
   dsimp [stage0HbDiag]
-  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by omega, by omega⟩
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
+  intro a b hdiv
+  have hnat : 13 ∣ 2 ^ a * 3 ^ b := Int.ofNat_dvd.mp hdiv
+  have hp : Nat.Prime 13 := by decide
+  rcases hp.dvd_mul.mp hnat with ha | hb
+  · have h2 : 13 ∣ 2 := hp.dvd_of_dvd_pow ha
+    omega
+  · have h3 : 13 ∣ 3 := hp.dvd_of_dvd_pow hb
+    omega
 
 /-! ## 4. 4D `D_4` Root System `O(a^4)` Isotropy & OS Plane Non-Crossing (`C21`, `C93`) -/
 

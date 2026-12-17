@@ -49,17 +49,22 @@ theorem osterwalder_schrader_pos_and_le_one (x : ℝ) (hx : 0 < x) :
     have hsos : 0 ≤ (x - 1) ^ 2 := sq_nonneg (x - 1)
     linarith
 
-theorem osterwalder_schrader_eq_one_iff (x : ℝ) (_hx : 0 < x) :
+theorem osterwalder_schrader_eq_one_iff (x : ℝ) :
     (4 * x) / (x + 1) ^ 2 = 1 ↔ x = 1 := by
-  have hxp1_ne : (x + 1) ^ 2 ≠ 0 := by positivity
-  rw [div_eq_one_iff_eq hxp1_ne]
-  constructor
-  · intro h
-    have hsos : (x - 1) ^ 2 = 0 := by linarith
-    have hx1 : x - 1 = 0 := sq_eq_zero_iff.mp hsos
-    linarith
-  · rintro rfl
+  by_cases hxp1_ne : (x + 1) ^ 2 = 0
+  · have hx_neg1 : x = -1 := by
+      have : x + 1 = 0 := sq_eq_zero_iff.mp hxp1_ne
+      linarith
+    subst hx_neg1
     norm_num
+  · rw [div_eq_one_iff_eq hxp1_ne]
+    constructor
+    · intro h
+      have hsos : (x - 1) ^ 2 = 0 := by linarith
+      have hx1 : x - 1 = 0 := sq_eq_zero_iff.mp hsos
+      linarith
+    · rintro rfl
+      norm_num
 
 /-! ## 2. Exact BMV Partial-Transpose Determinant & PPT Entanglement Threshold (`C51`, `C132`) -/
 
@@ -82,7 +87,7 @@ noncomputable def bmvRhoTB (V u ubar : ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
     let deg : ℕ := (if a ≠ cb then 1 else 0) + (if b ≠ d then 1 else 0)
     (bmvPsiRaw u i * bmvPsiDagRaw ubar j * V ^ deg) / 4
 
-lemma bmvRhoTB_explicit (V u ubar : ℂ) (hu1 : u * ubar = 1) :
+private lemma bmvRhoTB_explicit (V u ubar : ℂ) (hu1 : u * ubar = 1) :
     bmvRhoTB V u ubar =
       !![1 / 4, V * u / 4, V / 4, V ^ 2 * u / 4;
          V * ubar / 4, 1 / 4, V ^ 2 / 4, V * u / 4;
