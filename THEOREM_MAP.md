@@ -100,7 +100,7 @@ Every row below corresponds to a compiler-checked Lean 4 declaration audited in 
 | 94 | `TauCore.Pillar6.connes_majorana_quadratic_elimination` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Self-consistency `[[D_F, X], X^o] = 0` (`M_R ≠ 0`) forces `c_1 = c_2 = c_3 = c_4 = 0` |
 | 95 | `TauCore.Pillar6.connes_yukawa_nonuniqueness_no_go` | `Pillar6_ConnesSpectralTriple.lean` | `C74` | Any two distinct Yukawa tuples satisfy all KO-6, order-0, and order-1 axioms (`PROVEN NO-GO`) |
 | 96 | `TauCore.Pillar7.lorentzian_M14_invertible` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Explicit `14 × 14` integer matrix `M_{14}` has exact integer two-sided inverse `M_{14}^{-1}` |
-| 97 | `TauCore.Pillar7.lorentzian_E8_D4_U_isom_D12_U` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Explicit unimodular congruence `M_{14} (G_{E_8} ⊕ G_{D_4} ⊕ U) M_{14}^T = G_{D_{12}^+} ⊕ U` |
+| 97 | `TauCore.Pillar7.lorentzian_E8_D4_U_isom_D12_U` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Explicit unimodular congruence `M_{14} (G_{E_8} ⊕ G_{D_4} ⊕ U) M_{14}^T = G_{12B} ⊕ U` (`D_{12}` Gram matrix) |
 | 98 | `TauCore.Pillar7.gram_even_symmetric_invariants` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Gram matrices `G_{E_8}, G_{D_4}, G_{12B}` are symmetric with diagonal `2` |
 | 99 | `TauCore.Pillar7.gram_E8_det_one` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Integer LU certificate for `det(G_{E_8}) = 1` |
 | 100 | `TauCore.Pillar7.gram_D4_det_four` | `Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean` | `C75-B` | Integer LU certificate for `det(G_{D_4}) = 4` |

@@ -11,7 +11,7 @@
     "Quot.sound",
     "propext"
   ],
-  "report_sha256_16": "7cc503eff5b37f88",
+  "report_sha256_16": "7acfc7e1b45d6712",
   "schema_version": "tau-core-lean4.audit.v1",
   "source_file_sha256_16": {
     "TauCore.lean": "16cc7ee287d55831",
@@ -21,7 +21,7 @@
     "TauCore/Pillar3_GravityCuscutonCosmology.lean": "46f007111e43b548",
     "TauCore/Pillar4_Spin10AndGaugeUnification.lean": "9a9214b99712459d",
     "TauCore/Pillar5_TerminalReadoutAndQuantum.lean": "01ef0e786083dcc6",
-    "TauCore/Pillar6_ConnesSpectralTriple.lean": "094af3092a5b7cb3",
+    "TauCore/Pillar6_ConnesSpectralTriple.lean": "fce200b24c7f5ccb",
     "TauCore/Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean": "9809590db41ed44d",
     "TauCore/Pillar8_16CellQ4DualityAndHodge.lean": "e8749ada27758af9"
   },

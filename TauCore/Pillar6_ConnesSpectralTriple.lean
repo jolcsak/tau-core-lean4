@@ -644,7 +644,7 @@ def majoranaDR4 (M_R : ℂ) : Matrix (Fin 4) (Fin 4) ℂ :=
   Matrix.of fun i j =>
     match i, j with
     | 0, 2 => M_R
-    | 2, 0 => M_R
+    | 2, 0 => star M_R
     | _, _ => 0
 
 theorem connes_majorana_quadratic_elimination (M_R : ℂ) (hMR : M_R ≠ 0)
