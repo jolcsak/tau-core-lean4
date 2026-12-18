@@ -9,8 +9,11 @@ authors:
     affiliation: "Independent Researcher, Budapest, Hungary"
 version: 0.4.0
 date-released: 2026-12-18
-doi: "10.5281/zenodo.25369950"
+doi: "10.5281/zenodo.25377311"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25377311"
+    description: "Version 0.4.0 Zenodo software archive"
   - type: doi
     value: "10.5281/zenodo.25369950"
     description: "Concept DOI for all versions of tau-core-lean4"

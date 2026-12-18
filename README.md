@@ -7,7 +7,7 @@ Machine-checked **Lean 4 / Mathlib4** formalization of the **77 substantive Core
 - **Audited Core Theorems:** `77` (`0` `sorry`, `0` `admit`, `0` `native_decide`, `0` custom axioms)
 - **Axiom Purity:** Every Core theorem uses only Lean 4's standard foundational axioms `{propext, Classical.choice, Quot.sound}`
 - **Latest Audit Digest:** `audit_report.json` `report_sha256_16 = 9506ce840080d8fc`
-- **Zenodo Concept Archive:** Concept DOI [`10.5281/zenodo.25369950`](https://doi.org/10.5281/zenodo.25369950) (Latest published Zenodo record `v0.3.0`: [`10.5281/zenodo.25371285`](https://doi.org/10.5281/zenodo.25371285))
+- **Zenodo Concept Archive:** Concept DOI [`10.5281/zenodo.25369950`](https://doi.org/10.5281/zenodo.25369950) (**Latest `v0.4.0`:** [`10.5281/zenodo.25377311`](https://doi.org/10.5281/zenodo.25377311), prior `v0.3.0`: [`10.5281/zenodo.25371285`](https://doi.org/10.5281/zenodo.25371285))
 
 ---
 
