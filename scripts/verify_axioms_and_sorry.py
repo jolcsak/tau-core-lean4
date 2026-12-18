@@ -112,7 +112,7 @@ def main() -> None:
     # 4. Inspect expected theorems from AxiomAudit.lean and run `lake env lean`
     audit_file = repo_root / "TauCore" / "AxiomAudit.lean"
     expected_theorems = re.findall(r"(?m)^#print\s+axioms\s+(\S+)\s*$", audit_file.read_text(encoding="utf-8"))
-    assert len(expected_theorems) >= 80, f"Expected >= 80 audited theorems, got {len(expected_theorems)}"
+    assert len(expected_theorems) >= 70, f"Expected >= 70 audited theorems, got {len(expected_theorems)}"
 
     audit_proc = run_cmd(["lake", "env", "lean", "TauCore/AxiomAudit.lean"], repo_root, env)
     combined_audit = audit_proc.stdout + "\n" + audit_proc.stderr

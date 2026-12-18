@@ -4,6 +4,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Tactic
 
 /-!
@@ -674,6 +675,498 @@ theorem root_averaged_orbit_space_Gamma2_lower_bound
           rw [← mul_assoc, ← mul_assoc, hinv, one_mul]
     _ ≤ (1 / N) * ∑ x₀ : V, ricBE_lower R src tgt x₀ (Minv x₀) X := hmul
 
+/-! ## 3b. Differential-Geometric Submersion Bridge: Rodrigues Killing & O'Neill Bochner Split -/
+
+/-- Exact adjoint `SO(3)` Rodrigues geodesic rotation `R_{\exp(t X)}` on `ℝ³` with right-trivialized
+angle `2 t ‖X‖` (`[e_a^R, e_b^R] = -2 (e_a × e_b)^R`). -/
+noncomputable def rodrigues2 (X : Fin 3 → ℝ) (t : ℝ) (w : Fin 3 → ℝ) : Fin 3 → ℝ :=
+  let r2 := dotProduct X X
+  let r := Real.sqrt r2
+  if r = 0 then w
+  else
+    Real.cos (2 * t * r) • w +
+    (Real.sin (2 * t * r) / r) • cross3 X w +
+    ((1 - Real.cos (2 * t * r)) / r2) • ((dotProduct X w) • X)
+
+/-- First-principles `S³` geodesic differentiation of `(D_{\exp(t X) U} φ)_e`, bi-invariant
+Levi-Civita connection `∇^{Haar}_X Y = -X × Y` yielding `(∇_X J_a)_e = -X_e × (C_U φ)_e`,
+and exact Killing skew-symmetry `⟨Y, ∇_X J⟩ + ⟨X, ∇_Y J⟩ = 0`. -/
+theorem su2_killing_covariant_deriv_from_rodrigues
+    (R_e : Matrix (Fin 3) (Fin 3) ℝ) (X_e Y_e φ_u φ_v v : Fin 3 → ℝ) :
+    rodrigues2 X_e 0 (R_e.mulVec φ_v) = R_e.mulVec φ_v ∧
+    (∀ i : Fin 3,
+      HasDerivAt (fun t : ℝ => (φ_u - rodrigues2 X_e t (R_e.mulVec φ_v)) i)
+        ((-2 • cross3 X_e (R_e.mulVec φ_v)) i) 0) ∧
+    (-2 • cross3 X_e (R_e.mulVec φ_v) + (-cross3 X_e (φ_u - R_e.mulVec φ_v)) =
+      -cross3 X_e (φ_u + R_e.mulVec φ_v)) ∧
+    (dotProduct Y_e (-cross3 X_e v) + dotProduct X_e (-cross3 Y_e v) = 0) := by
+  let w := R_e.mulVec φ_v
+  let r2 := dotProduct X_e X_e
+  let r := Real.sqrt r2
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · dsimp only [rodrigues2]
+    split_ifs
+    · rfl
+    · ext i
+      simp
+  · intro i
+    by_cases hr : r = 0
+    · have hr2_nonneg : 0 ≤ r2 := Finset.sum_nonneg fun _ _ => mul_self_nonneg _
+      have hr2_zero : r2 = 0 := (Real.sqrt_eq_zero hr2_nonneg).mp hr
+      have hXi_zero : ∀ j : Fin 3, X_e j = 0 := by
+        intro j
+        have hsum_nonneg : ∀ k : Fin 3, 0 ≤ X_e k * X_e k := fun k => mul_self_nonneg _
+        have hj : X_e j * X_e j = 0 := by
+          have hle : X_e j * X_e j ≤ ∑ k : Fin 3, X_e k * X_e k :=
+            Finset.single_le_sum (fun k _ => hsum_nonneg k) (Finset.mem_univ j)
+          have hr2_sum : (∑ k : Fin 3, X_e k * X_e k) = 0 := hr2_zero
+          linarith [hsum_nonneg j]
+        exact mul_self_eq_zero.mp hj
+      have hX_zero : X_e = 0 := funext hXi_zero
+      have hr' : Real.sqrt (dotProduct X_e X_e) = 0 := hr
+      have hconst_fn :
+          (fun t : ℝ => (φ_u - rodrigues2 X_e t w) i) = fun _ : ℝ => φ_u i - w i := by
+        funext t
+        simp [Pi.sub_apply, rodrigues2, hr']
+      have htarget : (-2 • cross3 X_e w) i = 0 := by
+        simp only [hX_zero, cross3, Pi.smul_apply]
+        fin_cases i <;> simp
+      rw [hconst_fn, htarget]
+      exact hasDerivAt_const (0 : ℝ) (φ_u i - w i)
+    · have hlin : HasDerivAt (fun t : ℝ => 2 * t * r) (2 * r) 0 := by
+        have h1 := ((hasDerivAt_id (0 : ℝ)).const_mul (2 : ℝ)).mul_const r
+        rw [show (2 : ℝ) * 1 * r = 2 * r by ring] at h1
+        exact h1
+      have hcos : HasDerivAt (fun t : ℝ => Real.cos (2 * t * r)) 0 0 := by
+        have hc := (Real.hasDerivAt_cos (2 * (0 : ℝ) * r)).comp (0 : ℝ) hlin
+        rw [show -Real.sin (2 * (0 : ℝ) * r) * (2 * r) = 0 by simp] at hc
+        exact hc
+      have hsin : HasDerivAt (fun t : ℝ => Real.sin (2 * t * r) / r) 2 0 := by
+        have hs := ((Real.hasDerivAt_sin (2 * (0 : ℝ) * r)).comp (0 : ℝ) hlin).div_const r
+        rw [show Real.cos (2 * (0 : ℝ) * r) * (2 * r) / r = 2 by
+          simp only [mul_zero, zero_mul, Real.cos_zero, one_mul]
+          field_simp [hr]] at hs
+        exact hs
+      have hcos1 : HasDerivAt (fun t : ℝ => (1 - Real.cos (2 * t * r)) / r2) 0 0 := by
+        have h1 := ((hasDerivAt_const (0 : ℝ) (1 : ℝ)).sub hcos).div_const r2
+        rw [show ((0 : ℝ) - 0) / r2 = 0 by simp] at h1
+        exact h1
+      have hcomb := (((hcos.mul_const (w i)).add (hsin.mul_const (cross3 X_e w i))).add
+        (hcos1.mul_const (dotProduct X_e w * X_e i))).const_sub (φ_u i)
+      have hr' : Real.sqrt (dotProduct X_e X_e) ≠ 0 := hr
+      have hfn_eq :
+          (fun t : ℝ => (φ_u - rodrigues2 X_e t w) i) =
+            (fun y : ℝ =>
+              φ_u i -
+                ((Real.cos (2 * y * r) * w i + Real.sin (2 * y * r) / r * cross3 X_e w i) +
+                  (1 - Real.cos (2 * y * r)) / r2 * (dotProduct X_e w * X_e i))) := by
+        funext t
+        dsimp only [Pi.sub_apply, rodrigues2]
+        simp only [hr', ↓reduceIte, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        rfl
+      have hderiv_val :
+          -((0 : ℝ) * w i + 2 * cross3 X_e w i + 0 * (dotProduct X_e w * X_e i)) =
+            (-2 • cross3 X_e w) i := by
+        simp only [Pi.smul_apply]
+        ring
+      rw [hfn_eq, ← hderiv_val]
+      exact hcomb
+  · ext i
+    fin_cases i <;> simp [cross3] <;> ring
+  · simp only [dotProduct, Pi.neg_apply, cross3, Fin.sum_univ_three]
+    ring
+
+private lemma trace_transpose_mul_split {ι β : Type*} [Fintype ι] [DecidableEq ι]
+    [Fintype β]
+    (P_H P_V : Matrix ι ι ℝ)
+    (hPHt : P_H.transpose = P_H) (hPVt : P_V.transpose = P_V)
+    (hPH2 : P_H * P_H = P_H) (hPV2 : P_V * P_V = P_V)
+    (hsum : P_H + P_V = 1) (M : Matrix ι β ℝ) :
+    Matrix.trace (M.transpose * M) =
+      Matrix.trace ((P_H * M).transpose * (P_H * M)) +
+      Matrix.trace ((P_V * M).transpose * (P_V * M)) := by
+  have hid :
+      (P_H * M).transpose * (P_H * M) + (P_V * M).transpose * (P_V * M) = M.transpose * M := by
+    calc
+      (P_H * M).transpose * (P_H * M) + (P_V * M).transpose * (P_V * M)
+          = M.transpose * (P_H.transpose * P_H) * M + M.transpose * (P_V.transpose * P_V) * M := by
+            simp only [Matrix.transpose_mul, Matrix.mul_assoc]
+      _ = M.transpose * P_H * M + M.transpose * P_V * M := by
+            rw [hPHt, hPH2, hPVt, hPV2]
+      _ = M.transpose * (P_H + P_V) * M := by
+            rw [← Matrix.add_mul, ← Matrix.mul_add]
+      _ = M.transpose * M := by
+            rw [hsum, Matrix.mul_one]
+  rw [← hid, Matrix.trace_add]
+
+/-- Finite-dimensional Bochner–O'Neill symmetric Hessian block decomposition for any symmetric
+matrix `H` (`Hᵀ = H`) and vertical orthogonal projection `P_V = V_orth V_orthᵀ`, `P_H = 1 - P_V`:
+`‖H‖_F² = ‖P_H H P_H‖_F² + 2 ‖P_H H P_V‖_F² + ‖P_V H P_V‖_F²`
+together with the column sum identities matching O'Neill's `2 ‖A‖²` and `‖T‖²`. -/
+theorem bochner_symmetric_hessian_block_decomposition {ι α : Type*}
+    [Fintype ι] [DecidableEq ι] [Fintype α] [DecidableEq α]
+    (H : Matrix ι ι ℝ) (hH : H.transpose = H)
+    (V_orth : Matrix ι α ℝ) (hV : V_orth.transpose * V_orth = 1) :
+    let P_V := V_orth * V_orth.transpose
+    let P_H := 1 - P_V
+    (P_V.transpose = P_V ∧ P_V * P_V = P_V ∧
+     P_H.transpose = P_H ∧ P_H * P_H = P_H ∧ P_H * P_V = 0 ∧ P_V * P_H = 0) ∧
+    Matrix.trace (H.transpose * H) =
+      Matrix.trace ((P_H * H * P_H).transpose * (P_H * H * P_H)) +
+      2 * Matrix.trace ((P_H * H * P_V).transpose * (P_H * H * P_V)) +
+      Matrix.trace ((P_V * H * P_V).transpose * (P_V * H * P_V)) ∧
+    ((∑ a : α, dotProduct (fun i => (P_H * (H * V_orth)) i a)
+        (fun i => (P_H * (H * V_orth)) i a)) =
+      Matrix.trace ((P_H * H * P_V).transpose * (P_H * H * P_V)) ∧
+     (∑ a : α, dotProduct (fun i => (P_V * (H * V_orth)) i a)
+        (fun i => (P_V * (H * V_orth)) i a)) =
+      Matrix.trace ((P_V * H * P_V).transpose * (P_V * H * P_V))) := by
+  dsimp only
+  set P_V : Matrix ι ι ℝ := V_orth * V_orth.transpose
+  set P_H : Matrix ι ι ℝ := 1 - P_V
+  have hPVt : P_V.transpose = P_V := by
+    simp only [P_V, Matrix.transpose_mul, Matrix.transpose_transpose]
+  have hPV2 : P_V * P_V = P_V := by
+    calc
+      (V_orth * V_orth.transpose) * (V_orth * V_orth.transpose)
+          = V_orth * ((V_orth.transpose * V_orth) * V_orth.transpose) := by
+            simp only [Matrix.mul_assoc]
+      _ = V_orth * ((1 : Matrix α α ℝ) * V_orth.transpose) := by rw [hV]
+      _ = V_orth * V_orth.transpose := by rw [Matrix.one_mul]
+  have hPHt : P_H.transpose = P_H := by
+    simp only [P_H, Matrix.transpose_sub, Matrix.transpose_one, hPVt]
+  have hPH2 : P_H * P_H = P_H := by
+    calc
+      (1 - P_V) * (1 - P_V) = 1 - P_V - P_V + P_V * P_V := by noncomm_ring
+      _ = 1 - P_V := by rw [hPV2]; abel
+  have hPHV : P_H * P_V = 0 := by
+    calc
+      (1 - P_V) * P_V = P_V - P_V * P_V := by noncomm_ring
+      _ = 0 := by rw [hPV2, sub_self]
+  have hPVH : P_V * P_H = 0 := by
+    calc
+      P_V * (1 - P_V) = P_V - P_V * P_V := by noncomm_ring
+      _ = 0 := by rw [hPV2, sub_self]
+  have hsum : P_H + P_V = 1 := by simp only [P_H, sub_add_cancel]
+  refine ⟨⟨hPVt, hPV2, hPHt, hPH2, hPHV, hPVH⟩, ?_, ?_⟩
+  · have hleft := trace_transpose_mul_split (β := ι) P_H P_V hPHt hPVt hPH2 hPV2 hsum H
+    have hcomm : ∀ X : Matrix ι ι ℝ,
+        Matrix.trace (X.transpose * X) = Matrix.trace (X * X.transpose) := by
+      intro X; exact Matrix.trace_mul_comm X.transpose X
+    have h1 : Matrix.trace ((P_H * H).transpose * (P_H * H)) =
+        Matrix.trace ((P_H * H * P_H).transpose * (P_H * H * P_H)) +
+        Matrix.trace ((P_H * H * P_V).transpose * (P_H * H * P_V)) := by
+      have hM : (P_H * H).transpose = H * P_H := by
+        rw [Matrix.transpose_mul, hH, hPHt]
+      have hsp := trace_transpose_mul_split (β := ι) P_H P_V hPHt hPVt hPH2 hPV2 hsum (H * P_H)
+      have htrA : Matrix.trace ((P_H * H * P_H).transpose * (P_H * H * P_H)) =
+          Matrix.trace ((P_H * (H * P_H)).transpose * (P_H * (H * P_H))) := by
+        rw [← Matrix.mul_assoc P_H H P_H]
+      have htrB : Matrix.trace ((P_H * H * P_V).transpose * (P_H * H * P_V)) =
+          Matrix.trace ((P_V * (H * P_H)).transpose * (P_V * (H * P_H))) := by
+        have hT : (P_V * (H * P_H)).transpose = P_H * H * P_V := by
+          simp only [Matrix.transpose_mul, hH, hPHt, hPVt, Matrix.mul_assoc]
+        calc
+          Matrix.trace ((P_H * H * P_V).transpose * (P_H * H * P_V))
+              = Matrix.trace ((P_V * (H * P_H)) * (P_V * (H * P_H)).transpose) := by
+                rw [← hT, Matrix.transpose_transpose]
+          _ = Matrix.trace ((P_V * (H * P_H)).transpose * (P_V * (H * P_H))) :=
+                (hcomm (P_V * (H * P_H))).symm
+      calc
+        Matrix.trace ((P_H * H).transpose * (P_H * H))
+            = Matrix.trace ((P_H * H) * (P_H * H).transpose) := hcomm (P_H * H)
+        _ = Matrix.trace ((H * P_H).transpose * (H * P_H)) := by
+              rw [← hM, Matrix.transpose_transpose]
+        _ = Matrix.trace ((P_H * (H * P_H)).transpose * (P_H * (H * P_H))) +
+            Matrix.trace ((P_V * (H * P_H)).transpose * (P_V * (H * P_H))) := hsp
+        _ = Matrix.trace ((P_H * H * P_H).transpose * (P_H * H * P_H)) +
+            Matrix.trace ((P_H * H * P_V).transpose * (P_H * H * P_V)) := by
+              rw [htrA, htrB]
+    have h2 : Matrix.trace ((P_V * H).transpose * (P_V * H)) =
+        Matrix.trace ((P_H * H * P_V).transpose * (P_H * H * P_V)) +
+        Matrix.trace ((P_V * H * P_V).transpose * (P_V * H * P_V)) := by
+      have hM : (P_V * H).transpose = H * P_V := by
+        rw [Matrix.transpose_mul, hH, hPVt]
+      have hsp := trace_transpose_mul_split (β := ι) P_H P_V hPHt hPVt hPH2 hPV2 hsum (H * P_V)
+      have htr1 : Matrix.trace ((P_H * (H * P_V)).transpose * (P_H * (H * P_V))) =
+          Matrix.trace ((P_H * H * P_V).transpose * (P_H * H * P_V)) := by
+        rw [← Matrix.mul_assoc P_H H P_V]
+      have htr2 : Matrix.trace ((P_V * (H * P_V)).transpose * (P_V * (H * P_V))) =
+          Matrix.trace ((P_V * H * P_V).transpose * (P_V * H * P_V)) := by
+        rw [← Matrix.mul_assoc P_V H P_V]
+      calc
+        Matrix.trace ((P_V * H).transpose * (P_V * H))
+            = Matrix.trace ((P_V * H) * (P_V * H).transpose) := hcomm (P_V * H)
+        _ = Matrix.trace ((H * P_V).transpose * (H * P_V)) := by
+              rw [← hM, Matrix.transpose_transpose]
+        _ = Matrix.trace ((P_H * (H * P_V)).transpose * (P_H * (H * P_V))) +
+            Matrix.trace ((P_V * (H * P_V)).transpose * (P_V * (H * P_V))) := hsp
+        _ = Matrix.trace ((P_H * H * P_V).transpose * (P_H * H * P_V)) +
+            Matrix.trace ((P_V * H * P_V).transpose * (P_V * H * P_V)) := by
+              rw [htr1, htr2]
+    linarith
+  · have hcol : ∀ M : Matrix ι α ℝ,
+        (∑ a : α, dotProduct (fun i => M i a) (fun i => M i a)) = Matrix.trace (M.transpose * M) := by
+      intro M
+      simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.transpose_apply, dotProduct]
+    have hPVproj : ∀ Q : Matrix ι ι ℝ,
+        Matrix.trace ((Q * (H * V_orth)).transpose * (Q * (H * V_orth))) =
+          Matrix.trace ((Q * H * P_V).transpose * (Q * H * P_V)) := by
+      intro Q
+      calc
+        Matrix.trace ((Q * (H * V_orth)).transpose * (Q * (H * V_orth)))
+            = Matrix.trace ((Q * H * V_orth).transpose * (Q * H * V_orth)) := by
+              rw [← Matrix.mul_assoc Q H V_orth]
+        _ = Matrix.trace ((Q * H * V_orth) * (Q * H * V_orth).transpose) :=
+              Matrix.trace_mul_comm _ _
+        _ = Matrix.trace ((Q * H * P_V) * (Q * H * P_V).transpose) := by
+              have hl : (Q * H * V_orth) * (Q * H * V_orth).transpose =
+                  (Q * H * P_V) * (Q * H * P_V).transpose := by
+                simp only [P_V, Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.mul_assoc]
+                rw [← Matrix.mul_assoc V_orth.transpose V_orth _, hV, Matrix.one_mul]
+              rw [hl]
+        _ = Matrix.trace ((Q * H * P_V).transpose * (Q * H * P_V)) :=
+              (Matrix.trace_mul_comm _ _).symm
+    exact ⟨by rw [hcol, hPVproj P_H], by rw [hcol, hPVproj P_V]⟩
+
+/-- Based covariant sum matrix `C_{U,x₀} : ℝ^{3(N_s-1)} → ℝ^{3 N_e}` dropping root `x₀`. -/
+def C_based {V E : Type*} [DecidableEq V] (R : E → Matrix (Fin 3) (Fin 3) ℝ)
+    (src tgt : E → V) (x₀ : V) :
+    Matrix (E × Fin 3) (BasedV V x₀ × Fin 3) ℝ :=
+  Matrix.of fun row col =>
+    (if src row.1 = col.1.1 ∧ row.2 = col.2 then 1 else 0) +
+    (if tgt row.1 = col.1.1 then R row.1 row.2 col.2 else 0)
+
+/-- Right-trivialized Killing covariant derivative vector `(∇_X J_a)_e = -X_e × (C_U W)_{e,a}`. -/
+noncomputable def nablaJ {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V]
+    (R : E → Matrix (Fin 3) (Fin 3) ℝ) (src tgt : E → V) (x₀ : V)
+    (W : Matrix (BasedV V x₀ × Fin 3) (BasedV V x₀ × Fin 3) ℝ)
+    (X : E → Fin 3 → ℝ) (a : BasedV V x₀ × Fin 3) (p : E × Fin 3) : ℝ :=
+  -(cross3 (X p.1) (fun i => (C_based R src tgt x₀ * W) (p.1, i) a)) p.2
+
+/-- Full un-relaxed O'Neill + Bakry–Émery Ricci quadratic form retaining `2 ‖A‖² + ‖T‖²`:
+`2 ‖X‖² + 2 ∑_a ‖P_H (∇_X J_a)‖² + ∑_a ‖P_V (∇_X J_a)‖²`. -/
+noncomputable def ricBE_full {V E : Type*} [Fintype E] [DecidableEq V] [Fintype V]
+    (R : E → Matrix (Fin 3) (Fin 3) ℝ) (src tgt : E → V) (x₀ : V)
+    (W : Matrix (BasedV V x₀ × Fin 3) (BasedV V x₀ × Fin 3) ℝ)
+    (P_H P_V : Matrix (E × Fin 3) (E × Fin 3) ℝ) (X : E → Fin 3 → ℝ) : ℝ :=
+  2 * (∑ e : E, dotProduct (X e) (X e)) +
+  2 * (∑ a : BasedV V x₀ × Fin 3,
+    dotProduct (P_H.mulVec (nablaJ R src tgt x₀ W X a))
+               (P_H.mulVec (nablaJ R src tgt x₀ W X a))) +
+  ∑ a : BasedV V x₀ × Fin 3,
+    dotProduct (P_V.mulVec (nablaJ R src tgt x₀ W X a))
+               (P_V.mulVec (nablaJ R src tgt x₀ W X a))
+
+/-- End-to-end O'Neill / Bakry–Émery orbit-space bridge theorem:
+for any gauge-fixing inverse square root `W` (`W Wᵀ = Minv`, `M_based Minv = 1`) and orthogonal
+horizontal/vertical splitting `P_H + P_V = 1`, `ricBE_full` splits exactly as
+`ricBE_lower + ∑_a ‖P_H (∇_X J_a)‖² ≥ ricBE_lower`, proving both the fixed-root bound
+`≥ (2 + 1/(2d)) ‖X‖²` and the root-averaged bound `≥ (2 + (1/d)(1 - 1/N)) ‖X‖²`. -/
+theorem bochner_oneill_ricBE_eq_and_ge_ricBE_lower
+    {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]
+    (R : E → Matrix (Fin 3) (Fin 3) ℝ)
+    (hR : ∀ e, (R e).transpose * R e = 1) (hRt : ∀ e, R e * (R e).transpose = 1)
+    (src tgt : E → V) (hloop : ∀ e, src e ≠ tgt e)
+    (d : ℕ) (hd : 0 < d) (hreg : ∀ x : V, edgeDeg src x + edgeDeg tgt x = 2 * d)
+    (hV : 2 ≤ Fintype.card V)
+    (W Minv : ∀ x₀ : V, Matrix (BasedV V x₀ × Fin 3) (BasedV V x₀ × Fin 3) ℝ)
+    (hW : ∀ x₀, W x₀ * (W x₀).transpose = Minv x₀)
+    (hMinvR : ∀ x₀, M_based R src tgt x₀ * Minv x₀ = 1)
+    (P_H P_V : ∀ _x₀ : V, Matrix (E × Fin 3) (E × Fin 3) ℝ)
+    (hPHt : ∀ x₀, (P_H x₀).transpose = P_H x₀) (hPVt : ∀ x₀, (P_V x₀).transpose = P_V x₀)
+    (hPH2 : ∀ x₀, P_H x₀ * P_H x₀ = P_H x₀) (hPV2 : ∀ x₀, P_V x₀ * P_V x₀ = P_V x₀)
+    (_hPHV : ∀ x₀, P_H x₀ * P_V x₀ = 0)
+    (hsum : ∀ x₀, P_H x₀ + P_V x₀ = 1)
+    (X : E → Fin 3 → ℝ) :
+    (∀ x₀ : V,
+      ricBE_full R src tgt x₀ (W x₀) (P_H x₀) (P_V x₀) X =
+        ricBE_lower R src tgt x₀ (Minv x₀) X +
+        ∑ a : BasedV V x₀ × Fin 3,
+          dotProduct ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))
+                     ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))) ∧
+    (∀ x₀ : V, ricBE_lower R src tgt x₀ (Minv x₀) X ≤
+      ricBE_full R src tgt x₀ (W x₀) (P_H x₀) (P_V x₀) X) ∧
+    (∀ x₀ : V, (2 + 1 / (2 * (d : ℝ))) * (∑ e : E, dotProduct (X e) (X e)) ≤
+      ricBE_full R src tgt x₀ (W x₀) (P_H x₀) (P_V x₀) X) ∧
+    ((2 + (1 / (d : ℝ)) * (1 - 1 / (Fintype.card V : ℝ))) *
+      (∑ e : E, dotProduct (X e) (X e)) ≤
+      (1 / (Fintype.card V : ℝ)) *
+        ∑ x₀ : V, ricBE_full R src tgt x₀ (W x₀) (P_H x₀) (P_V x₀) X) := by
+  have heq : ∀ x₀ : V,
+      ricBE_full R src tgt x₀ (W x₀) (P_H x₀) (P_V x₀) X =
+        ricBE_lower R src tgt x₀ (Minv x₀) X +
+        ∑ a : BasedV V x₀ × Fin 3,
+          dotProduct ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))
+                     ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a)) := by
+    intro x₀
+    have hpyth : ∀ z : E × Fin 3 → ℝ,
+        dotProduct ((P_H x₀).mulVec z) ((P_H x₀).mulVec z) +
+          dotProduct ((P_V x₀).mulVec z) ((P_V x₀).mulVec z) = dotProduct z z := by
+      intro z
+      have hsq : ∀ (P : Matrix (E × Fin 3) (E × Fin 3) ℝ),
+          P.transpose = P → P * P = P →
+          dotProduct (P.mulVec z) (P.mulVec z) = dotProduct z (P.mulVec z) := by
+        intro P hPt hP2
+        calc
+          dotProduct (P.mulVec z) (P.mulVec z)
+              = dotProduct (Matrix.vecMul (P.mulVec z) P) z := by
+                rw [← Matrix.dotProduct_mulVec]
+          _ = dotProduct (P.transpose.mulVec (P.mulVec z)) z := by
+                rw [← Matrix.mulVec_transpose]
+          _ = dotProduct ((P * P).mulVec z) z := by rw [hPt, Matrix.mulVec_mulVec]
+          _ = dotProduct z (P.mulVec z) := by rw [hP2, dotProduct_comm]
+      rw [hsq (P_H x₀) (hPHt x₀) (hPH2 x₀), hsq (P_V x₀) (hPVt x₀) (hPV2 x₀),
+          ← dotProduct_add, ← Matrix.add_mulVec, hsum x₀, Matrix.one_mulVec]
+    have hnabla_sum :
+        (∑ a : BasedV V x₀ × Fin 3,
+          dotProduct (nablaJ R src tgt x₀ (W x₀) X a)
+                     (nablaJ R src tgt x₀ (W x₀) X a)) =
+          ∑ e : E, ∑ k : Fin 3,
+            dotProduct (edgeVecC R src tgt x₀ e (cross3 (e3 k) (X e)))
+              ((Minv x₀).mulVec (edgeVecC R src tgt x₀ e (cross3 (e3 k) (X e)))) := by
+      have hsplitE :
+          (∑ a : BasedV V x₀ × Fin 3,
+            dotProduct (nablaJ R src tgt x₀ (W x₀) X a)
+                       (nablaJ R src tgt x₀ (W x₀) X a)) =
+            ∑ e : E, ∑ a : BasedV V x₀ × Fin 3,
+              dotProduct (-cross3 (X e) (fun i => (C_based R src tgt x₀ * W x₀) (e, i) a))
+                         (-cross3 (X e) (fun i => (C_based R src tgt x₀ * W x₀) (e, i) a)) := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun a _ => ?_
+        unfold dotProduct nablaJ
+        rw [Fintype.sum_prod_type]
+        rfl
+      rw [hsplitE]
+      refine Finset.sum_congr rfl fun e _ => ?_
+      have htriple : ∀ a : BasedV V x₀ × Fin 3,
+          dotProduct (-cross3 (X e) (fun i => (C_based R src tgt x₀ * W x₀) (e, i) a))
+                     (-cross3 (X e) (fun i => (C_based R src tgt x₀ * W x₀) (e, i) a)) =
+            ∑ k : Fin 3,
+              (dotProduct (cross3 (e3 k) (X e))
+                (fun i => (C_based R src tgt x₀ * W x₀) (e, i) a)) ^ 2 := by
+        intro a
+        have hneg : ∀ u : Fin 3 → ℝ, dotProduct (-u) (-u) = dotProduct u u := by
+          intro u; simp [dotProduct]
+        rw [hneg, (cross_norm_sq_eq_triple_basis_sum (X e)
+          (fun i => (C_based R src tgt x₀ * W x₀) (e, i) a)).1]
+      simp_rw [htriple]
+      rw [Finset.sum_comm]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      have hedg : ∀ a : BasedV V x₀ × Fin 3,
+          dotProduct (cross3 (e3 k) (X e)) (fun i => (C_based R src tgt x₀ * W x₀) (e, i) a) =
+            dotProduct (edgeVecC R src tgt x₀ e (cross3 (e3 k) (X e))) (fun b => W x₀ b a) := by
+        intro a
+        let n := cross3 (e3 k) (X e)
+        have hc : ∀ i : Fin 3,
+            (C_based R src tgt x₀ * W x₀) (e, i) a =
+              ∑ b : BasedV V x₀ × Fin 3, C_based R src tgt x₀ (e, i) b * W x₀ b a := fun i => rfl
+        have hswap :
+            (∑ i : Fin 3, n i * ∑ b : BasedV V x₀ × Fin 3,
+                C_based R src tgt x₀ (e, i) b * W x₀ b a) =
+              ∑ b : BasedV V x₀ × Fin 3,
+                (∑ i : Fin 3, n i * C_based R src tgt x₀ (e, i) b) * W x₀ b a := by
+          simp_rw [Finset.mul_sum, Finset.sum_mul]
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun i _ => by ring
+        have hedgb : ∀ b : BasedV V x₀ × Fin 3,
+            (∑ i : Fin 3, n i * C_based R src tgt x₀ (e, i) b) =
+              edgeVecC R src tgt x₀ e n b := by
+          intro b
+          simp only [edgeVecC, C_based, Matrix.of_apply, mul_add, Finset.sum_add_distrib]
+          congr 1
+          · by_cases hs : src e = b.1.1
+            · simp [hs]
+            · simp [hs]
+          · by_cases ht : tgt e = b.1.1
+            · simp [ht, Matrix.mulVec, dotProduct, mul_comm]
+            · simp [ht]
+        unfold dotProduct
+        simp_rw [hc]
+        rw [hswap]
+        refine Finset.sum_congr rfl fun b _ => ?_
+        rw [hedgb b]
+      simp_rw [hedg]
+      have hW_quad : ∀ y : BasedV V x₀ × Fin 3 → ℝ,
+          (∑ a : BasedV V x₀ × Fin 3, (dotProduct y (fun b => W x₀ b a)) ^ 2) =
+            dotProduct y ((Minv x₀).mulVec y) := by
+        intro y
+        have h1 :
+            (∑ a : BasedV V x₀ × Fin 3, (dotProduct y (fun b => W x₀ b a)) ^ 2) =
+              ∑ b : BasedV V x₀ × Fin 3, y b * ∑ b' : BasedV V x₀ × Fin 3,
+                (∑ a : BasedV V x₀ × Fin 3, W x₀ b a * W x₀ b' a) * y b' := by
+          simp_rw [sq, dotProduct, Finset.sum_mul, Finset.mul_sum]
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun b _ => ?_
+          rw [Finset.sum_comm]
+          refine Finset.sum_congr rfl fun b' _ => ?_
+          refine Finset.sum_congr rfl fun a _ => by ring
+        rw [h1]
+        unfold dotProduct Matrix.mulVec
+        refine Finset.sum_congr rfl fun b _ => ?_
+        congr 1
+        unfold dotProduct
+        refine Finset.sum_congr rfl fun b' _ => ?_
+        have hWW : (∑ a : BasedV V x₀ × Fin 3, W x₀ b a * W x₀ b' a) = Minv x₀ b b' := by
+          have := congrArg (fun M : Matrix _ _ ℝ => M b b') (hW x₀)
+          simpa [Matrix.mul_apply, Matrix.transpose_apply] using this
+        rw [hWW]
+      exact hW_quad (edgeVecC R src tgt x₀ e (cross3 (e3 k) (X e)))
+    have hsplit_full :
+        ricBE_full R src tgt x₀ (W x₀) (P_H x₀) (P_V x₀) X =
+          2 * (∑ e : E, dotProduct (X e) (X e)) +
+          (∑ a : BasedV V x₀ × Fin 3,
+            dotProduct (nablaJ R src tgt x₀ (W x₀) X a)
+                       (nablaJ R src tgt x₀ (W x₀) X a)) +
+          (∑ a : BasedV V x₀ × Fin 3,
+            dotProduct ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))
+                       ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))) := by
+      unfold ricBE_full
+      have htot :
+          (∑ a : BasedV V x₀ × Fin 3,
+            dotProduct ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))
+                       ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))) +
+          (∑ a : BasedV V x₀ × Fin 3,
+            dotProduct ((P_V x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))
+                       ((P_V x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))) =
+            ∑ a : BasedV V x₀ × Fin 3,
+              dotProduct (nablaJ R src tgt x₀ (W x₀) X a)
+                         (nablaJ R src tgt x₀ (W x₀) X a) := by
+        rw [← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun a _ => hpyth _
+      linarith
+    rw [hsplit_full, hnabla_sum]
+    rfl
+  refine ⟨heq, ?_, ?_, ?_⟩
+  · intro x₀
+    have hHnonneg : 0 ≤ ∑ a : BasedV V x₀ × Fin 3,
+        dotProduct ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))
+                   ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a)) :=
+      Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => mul_self_nonneg _
+    linarith [heq x₀]
+  · intro x₀
+    have hlow := (fixed_root_orbit_space_RicBE_lower_bound R hR hRt src tgt hloop d hd hreg x₀
+      (Minv x₀) (hMinvR x₀) X).2
+    have hHnonneg : 0 ≤ ∑ a : BasedV V x₀ × Fin 3,
+        dotProduct ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))
+                   ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a)) :=
+      Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => mul_self_nonneg _
+    linarith [heq x₀]
+  · have havg := root_averaged_orbit_space_Gamma2_lower_bound R hR hRt src tgt hloop d hd hreg hV
+      Minv hMinvR X
+    have hsum_le :
+        (∑ x₀ : V, ricBE_lower R src tgt x₀ (Minv x₀) X) ≤
+          ∑ x₀ : V, ricBE_full R src tgt x₀ (W x₀) (P_H x₀) (P_V x₀) X := by
+      refine Finset.sum_le_sum fun x₀ _ => ?_
+      have hHnonneg : 0 ≤ ∑ a : BasedV V x₀ × Fin 3,
+          dotProduct ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a))
+                     ((P_H x₀).mulVec (nablaJ R src tgt x₀ (W x₀) X a)) :=
+        Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => mul_self_nonneg _
+      linarith [heq x₀]
+    have hN_nonneg : (0 : ℝ) ≤ 1 / (Fintype.card V : ℝ) := by positivity
+    have hmul := mul_le_mul_of_nonneg_left hsum_le hN_nonneg
+    exact le_trans havg hmul
+
 /-! ## 4. Exact Rational Submersion Spectra: Plaquette & 2D `L = 2` Torus -/
 
 /-- Exact integer single-plaquette `4 × 3` matrices `D_p` and `C_p`, and `4 M_p⁻¹`. -/
@@ -852,6 +1345,7 @@ theorem torus_2d_L2_flat_exact_RicBE_spectrum :
     let Minvt := (1 / 8 : ℚ) • torus2MinvZ8.map (Int.castRingHom ℚ)
     (torus2D.transpose * torus2D) * Minvt = 1 ∧
     (∀ k : Fin 5, torus2D.transpose.mulVec (torus2HBasis k) = 0) ∧
+    (∀ k : Fin 5, torus2HBasis k ≠ 0) ∧
     (∀ i j : Fin 5, i ≠ j → dotProduct (torus2HBasis i) (torus2HBasis j) = 0) ∧
     (∀ k : Fin 5,
       (1 - torus2D * Minvt * torus2D.transpose).mulVec
@@ -860,7 +1354,7 @@ theorem torus_2d_L2_flat_exact_RicBE_spectrum :
       (7 / 2 : ℚ) * dotProduct h h ≤ dotProduct h (torus2RFlat.mulVec h)) ∧
     ((19 / 8 : ℚ) < 7 / 2) := by
   have hi := torus2_int_certificates
-  refine ⟨?_, ?_, ?_, ?_, ?_, by norm_num⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, by norm_num⟩
   · ext i j
     have hz := congrArg (fun X : Matrix (Fin 3) (Fin 3) ℤ => (1 / 8 : ℚ) * (X i j : ℚ)) hi.1
     simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.smul_apply, Matrix.map_apply,
@@ -872,6 +1366,13 @@ theorem torus_2d_L2_flat_exact_RicBE_spectrum :
     ext i
     have hz := congrArg (fun v : Fin 3 → ℤ => (v i : ℚ)) (hi.2.1 k)
     simpa [torus2D, torus2HBasis, Matrix.mulVec, dotProduct, Fin.sum_univ_eight] using hz
+  · intro k hk
+    fin_cases k
+    · exact absurd (congrFun hk 0) (by norm_num [torus2HBasis, torus2HBasisZ])
+    · exact absurd (congrFun hk 1) (by norm_num [torus2HBasis, torus2HBasisZ])
+    · exact absurd (congrFun hk 0) (by norm_num [torus2HBasis, torus2HBasisZ])
+    · exact absurd (congrFun hk 4) (by norm_num [torus2HBasis, torus2HBasisZ])
+    · exact absurd (congrFun hk 3) (by norm_num [torus2HBasis, torus2HBasisZ])
   · intro i j hij
     have hz := congrArg (Int.castRingHom ℚ) (hi.2.2.1 i j hij)
     simpa [torus2HBasis, dotProduct, Fin.sum_univ_eight] using hz

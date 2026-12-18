@@ -30,8 +30,8 @@ splitting, and flavor/SUGRA consistency theorems of Tau Core
    while permitting Yukawa and Weinberg operators (`R = 2 mod 4`), and hidden
    `D_4` GS matching `6 - N_v ≡ 1 (mod 2)` requires odd `N_v` (selecting `N_v = 1`,
    excluding `N_v = 0`).
-5. **Exact `ℚ(√3)` Field & Bare `Spin(10)` SUSY Mismatch (`C37-2`)**:
-   Exact rational-quadratic bridge identity in `ℚ(√3)` and `90 ≠ 96`.
+5. **Bare `Spin(10)` SUSY DoF Mismatch (`C37-2`)**:
+   `90 ≠ 96` minimal chirality/conjugate degree-of-freedom mismatch.
 -/
 
 namespace TauCore.Pillar4
@@ -760,31 +760,7 @@ theorem z4r_hidden_d4_gs_selects_odd_Nv (N_v : ℤ) :
     (6 - N_v) % 2 = 1 ↔ N_v % 2 = 1 := by
   omega
 
-/-! ## 5. Exact `ℚ(√3)` Field & Bare `Spin(10)` SUSY Mismatch (`C37-2`) -/
-
-@[ext]
-structure QSqrt3 where
-  a : ℚ
-  b : ℚ
-  deriving DecidableEq, Repr
-
-def QSqrt3.add (x y : QSqrt3) : QSqrt3 := ⟨x.a + y.a, x.b + y.b⟩
-def QSqrt3.sub (x y : QSqrt3) : QSqrt3 := ⟨x.a - y.a, x.b - y.b⟩
-def QSqrt3.mul (x y : QSqrt3) : QSqrt3 := ⟨x.a * y.a + 3 * x.b * y.b, x.a * y.b + x.b * y.a⟩
-/-- Multiplicative inverse in `ℚ(√3)` for nonzero `x` (`a^2 - 3 b^2 ≠ 0` since `3` is non-square in `ℚ`). -/
-def QSqrt3.inv (x : QSqrt3) : QSqrt3 :=
-  let n := x.a * x.a - 3 * x.b * x.b
-  ⟨x.a / n, -x.b / n⟩
-
-theorem qsqrt3_omega_ratio_and_seesaw_bridge :
-    let u : QSqrt3 := ⟨0, 1 / 24⟩
-    let alpha : QSqrt3 := QSqrt3.mul ⟨5, 0⟩ u
-    let cMix : QSqrt3 := QSqrt3.inv ⟨4, 1⟩
-    let omegaRatio : QSqrt3 := QSqrt3.sub (QSqrt3.mul ⟨2, 0⟩ (QSqrt3.inv alpha)) cMix
-    let etaSeesaw : QSqrt3 := QSqrt3.mul (QSqrt3.mul ⟨-9, 8⟩ ⟨-9, 8⟩) ⟨1 / 768, 0⟩
-    omegaRatio = ⟨-20 / 65, 213 / 65⟩ ∧
-    etaSeesaw = ⟨91 / 256, -3 / 16⟩ := by
-  constructor <;> ext <;> dsimp [QSqrt3.mul, QSqrt3.sub, QSqrt3.inv] <;> norm_num
+/-! ## 5. Bare `Spin(10)` SUSY DoF Mismatch (`C37-2`) -/
 
 /-- Independent skew-symmetric entry count `dim so(10) = 45` (`i < j` in `10×10`). -/
 def so10PairCount : ℕ :=

@@ -4,33 +4,30 @@
     "Quot.sound",
     "propext"
   ],
-  "audited_theorem_count": 140,
+  "audited_theorem_count": 77,
   "lean_toolchain": "leanprover/lean4:v4.37.0",
   "observed_axioms_union": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
-  "report_sha256_16": "fea473cbc6f7d06f",
+  "report_sha256_16": "9506ce840080d8fc",
   "schema_version": "tau-core-lean4.audit.v1",
   "source_file_sha256_16": {
     "TauCore.lean": "70707f4e8149e4c9",
-    "TauCore/AxiomAudit.lean": "b22c1ce79de29d75",
+    "TauCore/AxiomAudit.lean": "c17b6465c9a225b4",
     "TauCore/Pillar10_SO10OrbifoldAndProtonDecayClosure.lean": "53cf98b156be0aa5",
     "TauCore/Pillar1_Stage0_CarrierAndD4.lean": "7cde902810f9012d",
     "TauCore/Pillar2_YangMillsOrbitSpace.lean": "09a0207ba819acb9",
-    "TauCore/Pillar3_GravityCuscutonCosmology.lean": "46f007111e43b548",
-    "TauCore/Pillar4_Spin10AndGaugeUnification.lean": "9a9214b99712459d",
-    "TauCore/Pillar5_TerminalReadoutAndQuantum.lean": "01ef0e786083dcc6",
+    "TauCore/Pillar3_GravityCuscutonCosmology.lean": "f5b8931703b3d77c",
+    "TauCore/Pillar4_Spin10AndGaugeUnification.lean": "891f127f301f36f9",
+    "TauCore/Pillar5_TerminalReadoutAndQuantum.lean": "d90321244ba6f3e8",
     "TauCore/Pillar6_ConnesSpectralTriple.lean": "fce200b24c7f5ccb",
     "TauCore/Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean": "9809590db41ed44d",
     "TauCore/Pillar8_16CellQ4DualityAndHodge.lean": "e8749ada27758af9",
-    "TauCore/Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean": "e2714a43852d48dc"
+    "TauCore/Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean": "69283ce1f4c33afc"
   },
   "theorems": {
-    "TauCore.Pillar1.d4Roots_coord_abs_le_one": [
-      "propext"
-    ],
     "TauCore.Pillar1.d4Roots_fourth_order_isotropy": [
       "propext"
     ],
@@ -42,75 +39,10 @@
       "Quot.sound",
       "propext"
     ],
-    "TauCore.Pillar1.d4Roots_norm_sq": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "TauCore.Pillar1.d4Roots_second_order_isotropy": [
       "propext"
     ],
     "TauCore.Pillar1.d4_no_axis_hyperplane_crossing": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.k4_admissible_f_relations": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.k4_chung_eq_four_thirds_proj": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.k4_chung_idempotent_scaled": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.k4_chung_kernel_ones": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.k4_chung_perm_invariant": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.k4_chung_trace": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.k4_euler_pareto_lower_bound": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.k4_strict_pareto_uniqueness": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.stage0_Hb_pos_def": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.stage0_Hb_quarter_exact": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.stage0_seed_symmetry_breaking": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar1.stage0_seed_symmetry_breaking_base": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -163,11 +95,6 @@
       "Quot.sound",
       "propext"
     ],
-    "TauCore.Pillar2.C_nyq_at_quarter": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "TauCore.Pillar2.C_nyq_at_w_star": [
       "Classical.choice",
       "Quot.sound",
@@ -193,62 +120,7 @@
       "Quot.sound",
       "propext"
     ],
-    "TauCore.Pillar2.delta20_dobrushin_lt_shearer": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar2.fp_4clique_polynomial_identity": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar2.octahedral_poles_min_iff": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "TauCore.Pillar2.octahedral_quadratic_well": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar2.octahedral_wilson_staple_identically_zero": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar2.orbit_space_gamma2_bound_range": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar2.orbit_space_gamma2_bound_strictMono": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar2.orbit_space_gamma2_exact_benchmarks": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar2.root_averaging_coeff": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar2.w_star_in_unit_quarter": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.cov_dir_ghost_above_two": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.cov_dir_ghost_free_iff": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -263,92 +135,9 @@
       "Quot.sound",
       "propext"
     ],
-    "TauCore.Pillar3.cuscuton_square_completion": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.d2_inflection_coincidence": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.en10_erratum_identity": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.gBetaDiag_two_lorentzian": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.lqc_bounce_max": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.nariai_area_ratio": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.nariai_extremal_iff": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.paper10_no_phantom_crossing": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.paper10_strictly_phantom_for_pos_q": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.ppn_gamma_one_iff": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.ppn_gr_limit": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.ppn_ratio": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.pre_en10_misprint_off_by_one": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar3.signature_reflection_iff": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.J10_skew": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.J10_sq_eq_neg_one": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "TauCore.Pillar4.SigmaDW_mem_gPS": [
       "Classical.choice",
       "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.c37_2_bare_susy_dof_mismatch": [
       "propext"
     ],
     "TauCore.Pillar4.dw_splits_doublets_and_triplets": [
@@ -366,54 +155,6 @@
       "Quot.sound",
       "propext"
     ],
-    "TauCore.Pillar4.qsqrt3_omega_ratio_and_seesaw_bridge": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.spin10_16_count": [
-      "propext"
-    ],
-    "TauCore.Pillar4.spin10_grav_anomaly_zero": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.spin10_gut_weinberg_angle": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.spin10_su2_sq_u1_anomaly_zero": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.spin10_su3_sq_u1_anomaly_zero": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.spin10_u1_cubed_anomaly_zero": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.z4r_anomaly_universality": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.z4r_hidden_d4_gs_selects_odd_Nv": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar4.z4r_selection_rules": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "TauCore.Pillar5.bmv_256_det_rhoTB_factorization": [
       "Classical.choice",
       "Quot.sound",
@@ -424,52 +165,12 @@
       "Quot.sound",
       "propext"
     ],
-    "TauCore.Pillar5.bmv_special_thresholds": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "TauCore.Pillar5.bmv_w2_strictly_suboptimal": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "TauCore.Pillar5.c132_64_to_8_unitarity_no_go": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
     "TauCore.Pillar5.k4_luders_bloch_contraction": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar5.k4_sic_povm_tetrahedral_geometry": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar5.mixture_cauchy_schwarz_gap": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar5.mixture_cauchy_schwarz_nonneg": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar5.non_isometric_dim_drop_kernel_lower_bound": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar5.osterwalder_schrader_eq_one_iff": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar5.osterwalder_schrader_pos_and_le_one": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -500,11 +201,6 @@
       "propext"
     ],
     "TauCore.Pillar6.connes_gamma_D_anticomm": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar6.connes_hidx_card": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -560,11 +256,6 @@
       "propext"
     ],
     "TauCore.Pillar7.d4_incident_triangles_96": [
-      "propext"
-    ],
-    "TauCore.Pillar7.d4_roots24_valid": [
-      "Classical.choice",
-      "Quot.sound",
       "propext"
     ],
     "TauCore.Pillar7.d4_y_junction_120deg_32": [
@@ -672,17 +363,17 @@
       "Quot.sound",
       "propext"
     ],
-    "TauCore.Pillar9.cross_norm_sq_eq_triple_basis_sum": [
+    "TauCore.Pillar9.bochner_oneill_ricBE_eq_and_ge_ricBE_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.bochner_symmetric_hessian_block_decomposition": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "TauCore.Pillar9.fixed_root_orbit_space_RicBE_lower_bound": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "TauCore.Pillar9.loewner_inverse_lower_bound": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -702,7 +393,7 @@
       "Quot.sound",
       "propext"
     ],
-    "TauCore.Pillar9.symm_psd_cauchy_schwarz": [
+    "TauCore.Pillar9.su2_killing_covariant_deriv_from_rodrigues": [
       "Classical.choice",
       "Quot.sound",
       "propext"

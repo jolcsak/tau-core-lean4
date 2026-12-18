@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "tau-core-lean4: Machine-Checked Lean 4 / Mathlib4 Formalization of Tau Core Structural Theorems"
+title: "tau-core-lean4: Machine-Checked Lean 4 / Mathlib4 Core Formalization of Tau Core Structural Theorems"
 message: "If you cite or verify these formal proofs, please cite this repository."
 type: software
 authors:
@@ -7,19 +7,19 @@ authors:
     given-names: "József"
     orcid: "https://orcid.org/0009-0003-7311-6522"
     affiliation: "Independent Researcher, Budapest, Hungary"
-version: 0.3.0
+version: 0.4.0
 date-released: 2026-12-18
-doi: "10.5281/zenodo.25371285"
+doi: "10.5281/zenodo.25369950"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25369950"
+    description: "Concept DOI for all versions of tau-core-lean4"
   - type: doi
     value: "10.5281/zenodo.25371285"
     description: "Version 0.3.0 Zenodo software archive"
   - type: doi
     value: "10.5281/zenodo.25369951"
     description: "Version 0.2.0 Zenodo software archive"
-  - type: doi
-    value: "10.5281/zenodo.25369950"
-    description: "Concept DOI for all versions of tau-core-lean4"
 license: MIT
 repository-code: "https://github.com/jolcsak/tau-core-lean4"
 keywords:

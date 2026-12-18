@@ -16,8 +16,8 @@ This module formalizes the terminal-readout, quantum-entanglement, and
 non-isometric holographic code theorems of Tau Core
 (`C38`, `C39`, `C51`, `C132`, `non-isometric-holographic-observer-benchmarks`):
 
-1. **Operational Osterwalder–Schrader Two-Point Capacity Bound**:
-   `0 < 4x / (x + 1)^2 ≤ 1` for `x > 0`, with unit maximum iff `x = 1`.
+1. **Auxiliary AM–GM Envelope Lemma (`Osterwalder–Schrader Two-Point Capacity`)**:
+   Elementary AM–GM inequality `0 < 4x / (x + 1)^2 ≤ 1` for `x > 0`, with unit maximum iff `x = 1`.
 2. **Exact BMV Partial-Transpose Determinant Factorization & PPT Threshold (`C51`, `C132`)**:
    On the locally dephased two-qubit BMV state `ρ(Δφ, V)` with `u = e^{i Δφ}`
    (`u ū = 1`, `u + ū = 2(1 - 2s^2)`),
@@ -25,9 +25,9 @@ non-isometric holographic code theorems of Tau Core
    proving the exact PPT entanglement threshold `V > √(1 + s^2) - s`, exact
    special values (`Δφ = π → √2 - 1`, `Δφ = π/2 → (√6 - √2)/2`), and strict
    suboptimality of the `W_2` witness (`V_PPT < V_{W_2}` for all `s > 0`).
-3. **Non-Isometric Partial-Trace Unitarity No-Go (`C132`)**:
-   Any linear readout `V : E →ₗ[K] F` with `dim F < dim E` has
-   `dim E - dim F ≤ dim(ker V)` and fails injectivity (`64 → 8` implies `dim ker ≥ 56`).
+3. **Auxiliary Rank–Nullity Dimension-Drop Lemma (`C132`)**:
+   Elementary linear-algebra consequence of rank–nullity: any linear readout `V : E →ₗ[K] F`
+   with `dim F < dim E` has `dim E - dim F ≤ dim(ker V)` (`64 → 8` gives `dim ker ≥ 56`).
 4. **Mixture Convexity (`4 D_2 D_0 ≥ D_1^2`, `C51`) & `K_4` Lüders Contraction (`1/3`, `C38`)**:
    Exact gap identity `4 D_2 D_0 - D_1^2 = 4 w_1 w_2 s_1 s_2 (c_1 - c_2)^2 ≥ 0`
    and exact `1/3` Bloch contraction for the regular tetrahedral `K_4` POVM.
@@ -37,7 +37,7 @@ namespace TauCore.Pillar5
 
 public section
 
-/-! ## 1. Operational Osterwalder–Schrader Two-Point Capacity Bound -/
+/-! ## 1. Auxiliary AM–GM Envelope Lemma (`Osterwalder–Schrader Two-Point Capacity`) -/
 
 theorem osterwalder_schrader_pos_and_le_one (x : ℝ) (hx : 0 < x) :
     0 < (4 * x) / (x + 1) ^ 2 ∧ (4 * x) / (x + 1) ^ 2 ≤ 1 := by
@@ -203,7 +203,7 @@ theorem bmv_w2_strictly_suboptimal (s : ℝ) (hs : 0 < s) :
     linarith
   nlinarith
 
-/-! ## 3. Non-Isometric Partial-Trace Unitarity No-Go (`C132`) -/
+/-! ## 3. Auxiliary Rank–Nullity Dimension-Drop Lemma (`C132`) -/
 
 theorem non_isometric_dim_drop_kernel_lower_bound
     (K : Type*) [Field K]

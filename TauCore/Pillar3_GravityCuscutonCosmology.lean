@@ -123,11 +123,6 @@ theorem en10_erratum_identity (Ωm : ℝ) :
   unfold qDecelerationLCDM
   ring
 
-theorem pre_en10_misprint_off_by_one (Ωm : ℝ) :
-    (1 / 2 : ℝ) * (3 - qDecelerationLCDM Ωm) - (1 - (3 / 4 : ℝ) * Ωm) = 1 := by
-  unfold qDecelerationLCDM
-  ring
-
 theorem d2_inflection_coincidence (u L : ℝ) (hu : 0 < u) (hL : 0 < L) :
     (qDecelerationLCDM (u / (u + L)) = 0 ↔ u = 2 * L) ∧
     ((u - 2 * L) / (8 * (u + L) ^ 2) = 0 ↔ u = 2 * L) := by
