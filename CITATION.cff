@@ -9,8 +9,11 @@ authors:
     affiliation: "Independent Researcher, Budapest, Hungary"
 version: 0.3.0
 date-released: 2026-12-18
-doi: "10.5281/zenodo.25369950"
+doi: "10.5281/zenodo.25371285"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25371285"
+    description: "Version 0.3.0 Zenodo software archive"
   - type: doi
     value: "10.5281/zenodo.25369951"
     description: "Version 0.2.0 Zenodo software archive"
