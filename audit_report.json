@@ -4,18 +4,19 @@
     "Quot.sound",
     "propext"
   ],
-  "audited_theorem_count": 120,
+  "audited_theorem_count": 140,
   "lean_toolchain": "leanprover/lean4:v4.37.0",
   "observed_axioms_union": [
     "Classical.choice",
     "Quot.sound",
     "propext"
   ],
-  "report_sha256_16": "7acfc7e1b45d6712",
+  "report_sha256_16": "fea473cbc6f7d06f",
   "schema_version": "tau-core-lean4.audit.v1",
   "source_file_sha256_16": {
-    "TauCore.lean": "16cc7ee287d55831",
-    "TauCore/AxiomAudit.lean": "b9f2a8d447399dca",
+    "TauCore.lean": "70707f4e8149e4c9",
+    "TauCore/AxiomAudit.lean": "b22c1ce79de29d75",
+    "TauCore/Pillar10_SO10OrbifoldAndProtonDecayClosure.lean": "53cf98b156be0aa5",
     "TauCore/Pillar1_Stage0_CarrierAndD4.lean": "7cde902810f9012d",
     "TauCore/Pillar2_YangMillsOrbitSpace.lean": "09a0207ba819acb9",
     "TauCore/Pillar3_GravityCuscutonCosmology.lean": "46f007111e43b548",
@@ -23,7 +24,8 @@
     "TauCore/Pillar5_TerminalReadoutAndQuantum.lean": "01ef0e786083dcc6",
     "TauCore/Pillar6_ConnesSpectralTriple.lean": "fce200b24c7f5ccb",
     "TauCore/Pillar7_LorentzianLatticeAndBinaryTetrahedral.lean": "9809590db41ed44d",
-    "TauCore/Pillar8_16CellQ4DualityAndHodge.lean": "e8749ada27758af9"
+    "TauCore/Pillar8_16CellQ4DualityAndHodge.lean": "e8749ada27758af9",
+    "TauCore/Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean": "e2714a43852d48dc"
   },
   "theorems": {
     "TauCore.Pillar1.d4Roots_coord_abs_le_one": [
@@ -114,6 +116,51 @@
       "propext"
     ],
     "TauCore.Pillar1.z4_fourth_order_anisotropic": [
+      "propext"
+    ],
+    "TauCore.Pillar10.hmy_beta_function_and_cutoff_cancellation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar10.k5_bipartition_32_dominates_41_and_kirchhoff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar10.so10_orbifold_10H_doublet_triplet_splitting": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar10.so10_orbifold_45_basis_finrank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar10.so10_orbifold_45_splits_21_plus_24": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar10.so10_orbifold_basis_membership_and_involution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar10.so10_orbifold_even_lie_subalgebra": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar10.z4r_complete_12_operator_selection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar10.z4r_hidden_d4_nv1_unique_selection": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "TauCore.Pillar2.C_nyq_at_quarter": [
@@ -606,6 +653,61 @@
       "propext"
     ],
     "TauCore.Pillar8.z2_character_orthogonality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.based_gauge_laplacian_le_4d": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.bloch_nyquist_gauge_covariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.bloch_nyquist_transverse_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.cross_norm_sq_eq_triple_basis_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.fixed_root_orbit_space_RicBE_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.loewner_inverse_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.per_edge_C_transpose_norm_sq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.root_averaged_orbit_space_Gamma2_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.single_plaquette_exact_RicBE_eq_8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.symm_psd_cauchy_schwarz": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TauCore.Pillar9.torus_2d_L2_flat_exact_RicBE_spectrum": [
       "Classical.choice",
       "Quot.sound",
       "propext"

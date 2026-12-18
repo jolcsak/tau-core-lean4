@@ -1,6 +1,6 @@
 # Theorem Map (`TauCore` ↔ Claim Registry `C01–C133`)
 
-Every row below corresponds to a compiler-checked Lean 4 declaration audited in [`TauCore/AxiomAudit.lean`](TauCore/AxiomAudit.lean) (`0 sorry`, `0 native_decide`, `0` custom axioms).
+Every row below (`140` theorems across `10` pillars) corresponds to a compiler-checked Lean 4 declaration audited in [`TauCore/AxiomAudit.lean`](TauCore/AxiomAudit.lean) (`0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms).
 
 | # | Lean 4 Theorem | Module | Claim ID | Mathematical Statement |
 |---:|---|---|---|---|
@@ -124,3 +124,23 @@ Every row below corresponds to a compiler-checked Lean 4 declaration audited in 
 | 118 | `TauCore.Pillar8.cell16_q4_ising_duality` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97, C101` | Exact `Z_2` Boltzmann partition duality `Z_{16-cell}(K) ∝ Z_{Q_4}(K^*)` for `e^{-2K^*} = \tanh K` |
 | 119 | `TauCore.Pillar8.cell16_dirac_string_path_invariance` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97` | Antipodal `Q_4` Dirac paths `pathA, pathB` share boundary, differ by `d_2 δu`, and preserve defect sums |
 | 120 | `TauCore.Pillar8.kramers_wannier_hyperbolic_duality` | `Pillar8_16CellQ4DualityAndHodge.lean` | `C97` | Hyperbolic duality `sinh(2K) sinh(2K^*) = 1` and `tanh K^* = exp(-2K)` for all `K > 0` |
+| 121 | `TauCore.Pillar9.symm_psd_cauchy_schwarz` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Generalized Cauchy–Schwarz `(xᵀ M y)^2 ≤ (xᵀ M x)(yᵀ M y)` for finite symmetric PSD matrices |
+| 122 | `TauCore.Pillar9.loewner_inverse_lower_bound` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Elementary Loewner inverse bound `0 ⪯ M ⪯ c I`, `M Minv = I` implies `yᵀ Minv y ≥ (1/c) ‖y‖^2` |
+| 123 | `TauCore.Pillar9.cross_norm_sq_eq_triple_basis_sum` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Exact `ℝ^3` identities `‖X × w‖^2 = ∑_k ⟨e_k × X, w⟩^2` and `∑_k ‖e_k × X‖^2 = 2 ‖X‖^2` |
+| 124 | `TauCore.Pillar9.per_edge_C_transpose_norm_sq` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Exact per-edge norm `‖C_{U,x_0}ᵀ(n ⊗ δ_e)‖^2 = (if src e ≠ x_0 ∧ tgt e ≠ x_0 then 2 else 1) ‖n‖^2` |
+| 125 | `TauCore.Pillar9.based_gauge_laplacian_le_4d` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Operator-level uniform bound `0 ⪯ M_{U,x_0} ⪯ 4d I` for any `2d`-regular finite graph & `R_e ∈ O(3)` |
+| 126 | `TauCore.Pillar9.fixed_root_orbit_space_RicBE_lower_bound` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Fixed-root `Ric_BE ≥ ∑_e (2 + c(e; x_0)) ‖X_e‖^2 ≥ (2 + 1/(2d)) ‖X‖^2` on `2d`-regular loopless graphs |
+| 127 | `TauCore.Pillar9.root_averaged_orbit_space_Gamma2_lower_bound` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Root-averaged operator curvature `(2 + (1/d)(1 - 1/N)) ‖X‖^2 ≤ (1/N) ∑_{x_0} ricBE_lower` |
+| 128 | `TauCore.Pillar9.single_plaquette_exact_RicBE_eq_8` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Single 2D plaquette (`SU(2)^4 / G_* ≅ S^3_{r=1/2}`): exact `‖A‖^2 = 5/2`, `‖T‖^2 = 1`, `Ric_BE = 8` |
+| 129 | `TauCore.Pillar9.torus_2d_L2_flat_exact_RicBE_spectrum` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Flat 2D `L = 2` periodic torus horizontal spectrum `{7/2, 7/2, 5, 15/2, 15/2}` and global `≥ 7/2 > 19/8` |
+| 130 | `TauCore.Pillar9.bloch_nyquist_gauge_covariance` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Exact `4×64` Bloch–Nyquist gauge covariance `J_K(w) D_f = (-1/2) 1_{4×16}` for all `w : ℝ` (`1 + 6w ≠ 0`) |
+| 131 | `TauCore.Pillar9.bloch_nyquist_transverse_gram` | `Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist.lean` | `C72` | Exact Nyquist transverse Gram `P_c J_K(w) J_K(w)† P_c = [2(1 - 2w)^2 / (1 + 6w)^2] P_c` |
+| 132 | `TauCore.Pillar10.so10_orbifold_basis_membership_and_involution` | `Pillar10_SO10OrbifoldAndProtonDecayClosure.lean` | `C79` | Explicit 45-basis `so(10)` membership in `5+5bar` metric `S`, `P_ps` involution, `[P_ps, S] = 0` |
+| 133 | `TauCore.Pillar10.so10_orbifold_45_splits_21_plus_24` | `Pillar10_SO10OrbifoldAndProtonDecayClosure.lean` | `C79` | Exact orbifold `45 = 21_{PS} + 24_{coset}` parity split (`21` `+1`, `24` `-1`) |
+| 134 | `TauCore.Pillar10.so10_orbifold_45_basis_finrank` | `Pillar10_SO10OrbifoldAndProtonDecayClosure.lean` | `C79` | Exact `ℚ`-vector-space linear independence (`dim = 45` total, `dim = 21` even subalgebra) |
+| 135 | `TauCore.Pillar10.so10_orbifold_even_lie_subalgebra` | `Pillar10_SO10OrbifoldAndProtonDecayClosure.lean` | `C79` | Exact Lie bracket closure of the `21`-dimensional parity-even `so(6) ⊕ so(4)` subspace |
+| 136 | `TauCore.Pillar10.so10_orbifold_10H_doublet_triplet_splitting` | `Pillar10_SO10OrbifoldAndProtonDecayClosure.lean` | `C79` | Exact `10_H` doublet–triplet splitting (`4` doublet `+1` zero modes vs `6` triplet `-1` modes) |
+| 137 | `TauCore.Pillar10.z4r_complete_12_operator_selection` | `Pillar10_SO10OrbifoldAndProtonDecayClosure.lean` | `C79` | Complete 12-operator `Z_4^R` superpotential selection table (forbids `μ`, RPV, `d=5`, diag triplet) |
+| 138 | `TauCore.Pillar10.z4r_hidden_d4_nv1_unique_selection` | `Pillar10_SO10OrbifoldAndProtonDecayClosure.lean` | `C79` | Hidden `D_4` `N_v = 1` GS uniqueness (`A_{D_4} = 5 ≡ 1 mod 2`, `c_{2,eff} = 17/3`) among `N_v ∈ {0,1}` |
+| 139 | `TauCore.Pillar10.hmy_beta_function_and_cutoff_cancellation` | `Pillar10_SO10OrbifoldAndProtonDecayClosure.lean` | `C79` | Exact 1-loop `SU(5)` beta universality `(-3,-3,-3)` & HMY `(-1,3,-2)` cutoff `t_L` cancellation |
+| 140 | `TauCore.Pillar10.k5_bipartition_32_dominates_41_and_kirchhoff` | `Pillar10_SO10OrbifoldAndProtonDecayClosure.lean` | `C78` | Exhaustive 32-bipartition `(3,2)` vs `(4,1)` dominance (`20:10`, cut `6:4`, Kirchhoff `12:1`, Fiedler `2:1`) |

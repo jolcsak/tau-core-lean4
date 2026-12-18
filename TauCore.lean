@@ -8,3 +8,5 @@ public import TauCore.Pillar5_TerminalReadoutAndQuantum
 public import TauCore.Pillar6_ConnesSpectralTriple
 public import TauCore.Pillar7_LorentzianLatticeAndBinaryTetrahedral
 public import TauCore.Pillar8_16CellQ4DualityAndHodge
+public import TauCore.Pillar9_OrbitSpaceOperatorCurvatureAndBlochNyquist
+public import TauCore.Pillar10_SO10OrbifoldAndProtonDecayClosure

@@ -7,9 +7,9 @@ authors:
     given-names: "József"
     orcid: "https://orcid.org/0009-0003-7311-6522"
     affiliation: "Independent Researcher, Budapest, Hungary"
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-12-18
-doi: "10.5281/zenodo.25369951"
+doi: "10.5281/zenodo.25369950"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25369951"

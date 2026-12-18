@@ -6,7 +6,7 @@ public import TauCore
 # Axiom Purity Audit for All Tau Core Formal Theorems
 
 Executing `lake env lean TauCore/AxiomAudit.lean` prints the exact axiom
-dependencies of every public theorem across Pillars 1–8.
+dependencies of every public theorem across Pillars 1–10.
 `scripts/verify_axioms_and_sorry.py` verifies zero `sorry`, zero `admit`,
 zero `native_decide`, zero custom axioms, and strict confinement to Lean 4's
 standard foundational axioms `{propext, Classical.choice, Quot.sound}`.
@@ -147,3 +147,27 @@ standard foundational axioms `{propext, Classical.choice, Quot.sound}`.
 #print axioms TauCore.Pillar8.cell16_q4_ising_duality
 #print axioms TauCore.Pillar8.cell16_dirac_string_path_invariance
 #print axioms TauCore.Pillar8.kramers_wannier_hyperbolic_duality
+
+-- Pillar 9
+#print axioms TauCore.Pillar9.symm_psd_cauchy_schwarz
+#print axioms TauCore.Pillar9.loewner_inverse_lower_bound
+#print axioms TauCore.Pillar9.cross_norm_sq_eq_triple_basis_sum
+#print axioms TauCore.Pillar9.per_edge_C_transpose_norm_sq
+#print axioms TauCore.Pillar9.based_gauge_laplacian_le_4d
+#print axioms TauCore.Pillar9.fixed_root_orbit_space_RicBE_lower_bound
+#print axioms TauCore.Pillar9.root_averaged_orbit_space_Gamma2_lower_bound
+#print axioms TauCore.Pillar9.single_plaquette_exact_RicBE_eq_8
+#print axioms TauCore.Pillar9.torus_2d_L2_flat_exact_RicBE_spectrum
+#print axioms TauCore.Pillar9.bloch_nyquist_gauge_covariance
+#print axioms TauCore.Pillar9.bloch_nyquist_transverse_gram
+
+-- Pillar 10
+#print axioms TauCore.Pillar10.so10_orbifold_basis_membership_and_involution
+#print axioms TauCore.Pillar10.so10_orbifold_45_splits_21_plus_24
+#print axioms TauCore.Pillar10.so10_orbifold_45_basis_finrank
+#print axioms TauCore.Pillar10.so10_orbifold_even_lie_subalgebra
+#print axioms TauCore.Pillar10.so10_orbifold_10H_doublet_triplet_splitting
+#print axioms TauCore.Pillar10.z4r_complete_12_operator_selection
+#print axioms TauCore.Pillar10.z4r_hidden_d4_nv1_unique_selection
+#print axioms TauCore.Pillar10.hmy_beta_function_and_cutoff_cancellation
+#print axioms TauCore.Pillar10.k5_bipartition_32_dominates_41_and_kirchhoff
