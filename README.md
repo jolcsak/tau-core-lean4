@@ -6,6 +6,7 @@ Machine-checked **Lean 4 / Mathlib4** formalization of the core algebraic, geome
 - **Audited Theorems:** `120` (`0` `sorry`, `0` `admit`, `0` `native_decide`, `0` custom axioms)
 - **Axiom Purity:** Every theorem uses only Lean 4's standard foundational axioms `{propext, Classical.choice, Quot.sound}`
 - **Latest Audit Digest:** `audit_report.json` `report_sha256_16 = 7acfc7e1b45d6712`
+- **Zenodo Archive (`v0.2.0`):** Record DOI [`10.5281/zenodo.25369951`](https://doi.org/10.5281/zenodo.25369951) · Concept DOI [`10.5281/zenodo.25369950`](https://doi.org/10.5281/zenodo.25369950)
 
 ---
 
